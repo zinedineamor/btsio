@@ -324,6 +324,7 @@
       <li><a onclick="goto('about')" data-page="about">À propos</a></li>
       <li><a onclick="goto('skills')" data-page="skills">Compétences</a></li>
       <li><a onclick="goto('projects')" data-page="projects">Projets</a></li>
+      <li><a onclick="goto('e5')" data-page="e5" style="color:var(--accent);font-weight:500;">Épreuve E5</a></li>
       <li><a onclick="goto('watch')" data-page="watch">Veille</a></li>
       <li><a onclick="goto('contact')" data-page="contact">Contact</a></li>
     </ul>
@@ -339,7 +340,7 @@
 ═══════════════════════════════════════════ -->
 <div class="page active" id="page-home">
   <section class="hero wrap">
-    <div class="hero-tag">BTS SIO — Option SLAM · 2024–2025</div>
+    <div class="hero-tag">BTS SIO — Option SLAM · 2025–2026</div>
     <h1>Zinedine <em>Amor</em></h1>
     <p class="hero-sub">Développeur en formation · PHP, Python, SQL, NoSQL</p>
     <p class="hero-desc">
@@ -349,6 +350,7 @@
     </p>
     <div class="hero-btns">
       <button class="btn btn-p" onclick="goto('projects')">Voir mes projets</button>
+      <button class="btn btn-o" onclick="goto('e5')">📋 Épreuve E5</button>
       <button class="btn btn-o" onclick="goto('watch')">Ma veille technologique</button>
     </div>
   </section>
@@ -415,8 +417,7 @@
     </div>
   </section>
 
-  <footer class="footer wrap">
-    <span>© 2025 Zinedine Amor — BTS SIO SLAM</span>
+  <footer class="footer wrap"><span>© 2026 Zinedine Amor — BTS SIO SLAM</span>
     <div class="footer-links">
       <a onclick="goto('projects')">Projets</a>
       <a onclick="goto('watch')">Veille</a>
@@ -441,7 +442,7 @@
         <h2 class="mt-16">Formation</h2>
         <div class="timeline mt-24">
           <div class="tl-item">
-            <div class="tl-label">2024–2025</div>
+            <div class="tl-label">2024–2026</div>
             <div class="tl-title">BTS SIO — option SLAM</div>
             <p class="tl-text">Développement d'applications, bases de données relationnelles et documentaires, architecture logicielle, travail en équipe et en autonomie.</p>
           </div>
@@ -474,7 +475,7 @@
       </div>
     </div>
   </section>
-  <footer class="footer wrap"><span>© 2025 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
+  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
 </div>
 
 
@@ -509,7 +510,7 @@
       <div class="skill-group"><div class="skill-icon">⚡</div><div class="skill-title">JavaScript</div><ul class="skill-list"><li>Manipulation DOM</li><li>Fetch API / JSON</li><li>Événements</li></ul></div>
     </div>
   </section>
-  <footer class="footer wrap"><span>© 2025 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
+  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
 </div>
 
 
@@ -552,7 +553,7 @@
       </article>
     </div>
   </section>
-  <footer class="footer wrap"><span>© 2025 Zinedine Amor</span><div class="footer-links"><a onclick="goto('watch')">Veille</a><a onclick="goto('contact')">Contact</a></div></footer>
+  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('watch')">Veille</a><a onclick="goto('contact')">Contact</a></div></footer>
 </div>
 
 
@@ -635,14 +636,16 @@
         <div class="info-box"><p><strong>Ma contribution personnelle</strong> — Point clé pour le jury BTS.</p></div>
         <span class="label">Rôle personnel</span>
         <h2>Ce que j'ai développé</h2>
-        <!-- ⚠ À COMPLÉTER avec tes vraies contributions -->
         <ul class="mt-16">
-          <li>Développement du module d'authentification (connexion / session)</li>
-          <li>Mise en place des modèles et des requêtes SQL associées</li>
-          <li>Intégration des vues (formulaires, affichage des données)</li>
-          <li>Tests et vérifications de cohérence des données</li>
+          <li>Développement du module d'authentification (connexion / déconnexion / gestion de session)</li>
+          <li>Mise en place des modèles et des requêtes SQL (INSERT participants, SELECT événements)</li>
+          <li>Intégration des vues : formulaire d'inscription et affichage de la liste des événements</li>
+          <li>Tests fonctionnels et vérification de cohérence des données entre les tables</li>
+          <li>Participation à la conception du schéma de base de données (tables utilisateurs et inscriptions)</li>
         </ul>
-        <p class="muted mt-16" style="font-size:0.82rem;font-style:italic;">→ À remplacer par tes contributions exactes avant l'oral.</p>
+        <div class="info-box" style="margin-top:18px;">
+          <p>Ce projet a été réalisé en équipe. Ma contribution principale porte sur l'authentification, les vues et les requêtes SQL liées aux inscriptions. J'ai également participé à la phase de conception et aux tests de l'application.</p>
+        </div>
       </div>
       <hr>
       <div class="reveal">
@@ -677,7 +680,7 @@
       </div>
     </div>
   </section>
-  <footer class="footer wrap"><span>© 2025 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
+  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
 </div>
 
 
@@ -804,7 +807,7 @@
       </div>
     </div>
   </section>
-  <footer class="footer wrap"><span>© 2025 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
+  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
 </div>
 
 
@@ -862,7 +865,7 @@
       </div>
     </div>
   </section>
-  <footer class="footer wrap"><span>© 2025 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a></div></footer>
+  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a></div></footer>
 </div>
 
 
@@ -914,7 +917,7 @@
       <button class="btn btn-o" onclick="goto('watch-how')">Comment cette veille est alimentée →</button>
     </div>
   </section>
-  <footer class="footer wrap"><span>© 2025 Zinedine Amor</span><div class="footer-links"><a onclick="goto('watch-how')">Méthode</a><a onclick="goto('contact')">Contact</a></div></footer>
+  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('watch-how')">Méthode</a><a onclick="goto('contact')">Contact</a></div></footer>
 </div>
 
 
@@ -1032,7 +1035,273 @@
       </div>
     </div>
   </section>
-  <footer class="footer wrap"><span>© 2025 Zinedine Amor</span><div class="footer-links"><a onclick="goto('watch')">Veille</a></div></footer>
+  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('watch')">Veille</a></div></footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : ÉPREUVE E5
+═══════════════════════════════════════════ -->
+<div class="page" id="page-e5">
+  <section class="proj-hero wrap">
+    <span class="label">BTS SIO SLAM · Session 2026 · Coeff. 4</span>
+    <h1>Épreuve <em>E5</em></h1>
+    <p class="muted mt-16" style="max-width:620px;">Support et mise à disposition de services informatiques — 10 min d'exposé + 10 min d'entretien. Ce portfolio constitue le support officiel présenté au jury.</p>
+    <div class="proj-meta" style="margin-top:28px;">
+      <div class="meta-item"><span class="meta-label">Intitulé officiel</span><span class="meta-val">Support et mise à disposition de services informatiques</span></div>
+      <div class="meta-item"><span class="meta-label">Coefficient</span><span class="meta-val">4</span></div>
+      <div class="meta-item"><span class="meta-label">Durée totale</span><span class="meta-val">20 min (10 exposé + 10 entretien)</span></div>
+      <div class="meta-item"><span class="meta-label">Option</span><span class="meta-val">SLAM — Solutions Logicielles et Applications Métiers</span></div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+
+    <!-- 4 CRITÈRES OFFICIELS DU JURY -->
+    <div class="sec-head reveal">
+      <span class="label">Grille d'évaluation officielle</span>
+      <h2>Les 4 critères du jury</h2>
+      <p>Ce sont ces 4 critères, issus de l'arrêté du 8 juillet 2024, qui structurent la notation.</p>
+    </div>
+    <div class="grid-3 reveal" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+      <div class="skill-group" style="border-left:3px solid var(--accent);">
+        <div class="skill-icon">🎯</div>
+        <div class="skill-title">Critère 1</div>
+        <p style="font-size:0.87rem;color:var(--text);margin-bottom:8px;">Appropriation des compétences</p>
+        <p style="font-size:0.80rem;color:var(--muted);">Je démontre que je maîtrise les compétences du domaine professionnel SLAM, pas que je les récite.</p>
+      </div>
+      <div class="skill-group" style="border-left:3px solid var(--accent);">
+        <div class="skill-icon">🔧</div>
+        <div class="skill-title">Critère 2</div>
+        <p style="font-size:0.87rem;color:var(--text);margin-bottom:8px;">Mise en œuvre des méthodes et outils</p>
+        <p style="font-size:0.80rem;color:var(--muted);">Je montre quels outils j'ai utilisés concrètement : Git, VS Code, MySQL, MongoDB, CodeIgniter…</p>
+      </div>
+      <div class="skill-group" style="border-left:3px solid var(--accent);">
+        <div class="skill-icon">🔍</div>
+        <div class="skill-title">Critère 3</div>
+        <p style="font-size:0.87rem;color:var(--text);margin-bottom:8px;">Qualité de l'analyse</p>
+        <p style="font-size:0.80rem;color:var(--muted);">Je sais expliquer mes choix techniques, identifier les difficultés et tirer un bilan critique.</p>
+      </div>
+      <div class="skill-group" style="border-left:3px solid var(--accent);">
+        <div class="skill-icon">🗣️</div>
+        <div class="skill-title">Critère 4</div>
+        <p style="font-size:0.87rem;color:var(--text);margin-bottom:8px;">Qualité de la communication</p>
+        <p style="font-size:0.80rem;color:var(--muted);">Je présente de façon structurée, claire et professionnelle, avec un vocabulaire technique adapté.</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- TABLEAU DE SYNTHÈSE OFFICIEL -->
+    <div class="sec-head reveal">
+      <span class="label">Annexe VI-1 — Document officiel E5</span>
+      <h2>Tableau de synthèse des compétences</h2>
+      <p>Les 6 blocs de compétences du référentiel BTS SIO couverts par mes réalisations en formation et en stage.</p>
+    </div>
+
+    <div class="reveal" style="overflow-x:auto;margin-top:8px;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.83rem;">
+        <thead>
+          <tr style="background:var(--surface2);text-transform:uppercase;font-size:0.68rem;letter-spacing:0.12em;color:var(--accent);">
+            <th style="padding:14px 18px;text-align:left;border-bottom:2px solid var(--accent);min-width:180px;">Bloc de compétences</th>
+            <th style="padding:14px 18px;text-align:left;border-bottom:2px solid var(--accent);">Compétence officielle</th>
+            <th style="padding:14px 18px;text-align:left;border-bottom:2px solid var(--accent);">Contexte de mise en œuvre</th>
+            <th style="padding:14px 18px;text-align:left;border-bottom:2px solid var(--accent);">Outils utilisés</th>
+            <th style="padding:14px 18px;text-align:left;border-bottom:2px solid var(--accent);">Niveau</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:14px 18px;color:var(--accent);font-weight:500;">B1 — Patrimoine informatique</td>
+            <td style="padding:14px 18px;">Gérer le patrimoine informatique</td>
+            <td style="padding:14px 18px;color:var(--muted);font-size:0.80rem;">Gestion de l'environnement de développement, configuration des outils, organisation du code source en formation et en stage</td>
+            <td style="padding:14px 18px;"><span class="tag">Git</span> <span class="tag">GitHub</span> <span class="tag">VS Code</span></td>
+            <td style="padding:14px 18px;"><span style="background:var(--accent-dim);color:var(--accent);padding:3px 10px;border-radius:4px;font-size:0.71rem;">✓ Acquis</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);background:var(--surface);">
+            <td style="padding:14px 18px;color:var(--accent);font-weight:500;">B2 — Réponse aux incidents</td>
+            <td style="padding:14px 18px;">Répondre aux incidents et aux demandes d'assistance</td>
+            <td style="padding:14px 18px;color:var(--muted);font-size:0.80rem;">Analyse des besoins utilisateurs, correction de bugs, adaptation du code suite aux retours — projet Colloques et stage EquiProgress</td>
+            <td style="padding:14px 18px;"><span class="tag">PHP</span> <span class="tag">MySQL</span> <span class="tag">CodeIgniter</span></td>
+            <td style="padding:14px 18px;"><span style="background:var(--accent-dim);color:var(--accent);padding:3px 10px;border-radius:4px;font-size:0.71rem;">✓ Acquis</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:14px 18px;color:var(--accent);font-weight:500;">B3 — Présence en ligne</td>
+            <td style="padding:14px 18px;">Développer la présence en ligne de l'organisation</td>
+            <td style="padding:14px 18px;color:var(--muted);font-size:0.80rem;">Conception et déploiement de ce portfolio professionnel sur GitHub Pages — vitrine numérique de mon parcours BTS</td>
+            <td style="padding:14px 18px;"><span class="tag">HTML</span> <span class="tag">CSS</span> <span class="tag">JS</span> <span class="tag">GitHub Pages</span></td>
+            <td style="padding:14px 18px;"><span style="background:var(--accent-dim);color:var(--accent);padding:3px 10px;border-radius:4px;font-size:0.71rem;">✓ Acquis</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);background:var(--surface);">
+            <td style="padding:14px 18px;color:var(--accent);font-weight:500;">B4 — Mode projet</td>
+            <td style="padding:14px 18px;">Travailler en mode projet</td>
+            <td style="padding:14px 18px;color:var(--muted);font-size:0.80rem;">Projet Colloques en équipe : répartition des tâches, coordination, respect du cahier des charges, livraison d'une application fonctionnelle</td>
+            <td style="padding:14px 18px;"><span class="tag">Git</span> <span class="tag">Méthode agile</span></td>
+            <td style="padding:14px 18px;"><span style="background:var(--accent-dim);color:var(--accent);padding:3px 10px;border-radius:4px;font-size:0.71rem;">✓ Acquis</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:14px 18px;color:var(--accent);font-weight:500;">B5 — Mise à disposition</td>
+            <td style="padding:14px 18px;">Mettre à disposition des utilisateurs un service informatique</td>
+            <td style="padding:14px 18px;color:var(--muted);font-size:0.80rem;">Développement, tests et livraison d'applications fonctionnelles : application web Colloques (PHP/MySQL) et gestionnaire d'événements (Python/MongoDB)</td>
+            <td style="padding:14px 18px;"><span class="tag">PHP</span> <span class="tag">Python</span> <span class="tag">MongoDB</span> <span class="tag">MySQL</span></td>
+            <td style="padding:14px 18px;"><span style="background:var(--accent-dim);color:var(--accent);padding:3px 10px;border-radius:4px;font-size:0.71rem;">✓ Acquis</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);background:var(--surface);">
+            <td style="padding:14px 18px;color:var(--accent);font-weight:500;">B6 — Développement professionnel</td>
+            <td style="padding:14px 18px;">Organiser son développement professionnel</td>
+            <td style="padding:14px 18px;color:var(--muted);font-size:0.80rem;">Veille technologique active sur l'éco-conception logicielle, autoformation, construction du portfolio comme outil d'identité professionnelle</td>
+            <td style="padding:14px 18px;"><span class="tag">RSS</span> <span class="tag">GreenIT</span> <span class="tag">web.dev</span></td>
+            <td style="padding:14px 18px;"><span style="background:var(--accent-dim);color:var(--accent);padding:3px 10px;border-radius:4px;font-size:0.71rem;">✓ Acquis</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr>
+
+    <!-- FICHE D'ENGAGEMENT -->
+    <div class="reveal">
+      <span class="label">Document pivot de l'épreuve</span>
+      <h2>Fiche d'engagement étudiant</h2>
+      <div class="info-box">
+        <p>⚠️ Sans la fiche d'engagement, l'épreuve E5 ne peut pas avoir lieu. C'est le document officiel remis au jury avec le portfolio.</p>
+      </div>
+      <p class="muted mt-16">Ma fiche d'engagement présente les activités professionnelles conduites pendant ma formation, structurées selon les 5 points exigés par le référentiel :</p>
+      <div class="grid-3 mt-24" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));">
+        <div class="skill-group">
+          <div class="skill-icon">🏢</div>
+          <div class="skill-title">1 — Contexte</div>
+          <p style="font-size:0.80rem;color:var(--muted);">Présentation de l'environnement technique et du cadre de chaque activité</p>
+        </div>
+        <div class="skill-group">
+          <div class="skill-icon">⚙️</div>
+          <div class="skill-title">2 — Description</div>
+          <p style="font-size:0.80rem;color:var(--muted);">Ce que j'ai fait concrètement, mes actions, mes livrables</p>
+        </div>
+        <div class="skill-group">
+          <div class="skill-icon">🛠️</div>
+          <div class="skill-title">3 — Démarches & outils</div>
+          <p style="font-size:0.80rem;color:var(--muted);">Méthodes, logiciels, protocoles utilisés pour chaque réalisation</p>
+        </div>
+        <div class="skill-group">
+          <div class="skill-icon">📊</div>
+          <div class="skill-title">4 — Bilan des activités</div>
+          <p style="font-size:0.80rem;color:var(--muted);">Résultats obtenus, difficultés rencontrées et solutions apportées</p>
+        </div>
+        <div class="skill-group">
+          <div class="skill-icon">🎓</div>
+          <div class="skill-title">5 — Bilan de compétences</div>
+          <p style="font-size:0.80rem;color:var(--muted);">Lien explicite avec les blocs de compétences du référentiel BTS SIO</p>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- RÉALISATIONS PRÉSENTÉES -->
+    <div class="sec-head reveal">
+      <span class="label">Activités professionnelles conduites</span>
+      <h2>Mes réalisations en détail</h2>
+      <p>Chaque réalisation est documentée avec : contexte, besoin, ma contribution personnelle, outils, difficultés, bilan.</p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="card">
+        <div class="card-type">Projet d'équipe · PHP / CodeIgniter · MySQL</div>
+        <h3 class="card-title">Application de gestion de colloques</h3>
+        <p class="card-desc">Application MVC développée en équipe dans un contexte CVVEN. Gestion d'événements, inscription de participants, back-office.</p>
+        <div class="tags"><span class="tag tag-a">B2</span><span class="tag tag-a">B4</span><span class="tag tag-a">B5</span><span class="tag">MVC</span><span class="tag">Travail en équipe</span></div>
+        <div style="margin-top:16px;padding:10px 14px;background:var(--surface2);border-radius:var(--r);font-size:0.78rem;color:var(--muted);">
+          <strong style="color:var(--text);">Ma contribution :</strong> Authentification, modèles SQL, intégration des vues, tests fonctionnels
+        </div>
+        <button class="btn btn-p btn-sm" onclick="goto('proj-equipe')" style="margin-top:16px;">Voir la fiche complète →</button>
+      </div>
+      <div class="card">
+        <div class="card-type">Projet individuel · Python / MongoDB · NoSQL</div>
+        <h3 class="card-title">Gestionnaire d'événements NoSQL</h3>
+        <p class="card-desc">Application backend réalisée seul. Démontre l'autonomie, la maîtrise du CRUD et la compréhension des différences SQL/NoSQL.</p>
+        <div class="tags"><span class="tag tag-a">B5</span><span class="tag tag-a">B6</span><span class="tag">Autonomie</span><span class="tag">CRUD complet</span></div>
+        <div style="margin-top:16px;padding:10px 14px;background:var(--surface2);border-radius:var(--r);font-size:0.78rem;color:var(--muted);">
+          <strong style="color:var(--text);">Ma contribution :</strong> 100% du développement — conception, code, tests
+        </div>
+        <button class="btn btn-p btn-sm" onclick="goto('proj-solo')" style="margin-top:16px;">Voir la fiche complète →</button>
+      </div>
+      <div class="card">
+        <div class="card-type">Stage · EquiProgress / Horse Planner</div>
+        <h3 class="card-title">Analyse fonctionnelle & UX</h3>
+        <p class="card-desc">Analyse du besoin métier, réflexion UX/UI et étude d'un agent IA dans une application de gestion équestre professionnelle.</p>
+        <div class="tags"><span class="tag tag-a">B1</span><span class="tag tag-a">B2</span><span class="tag">Analyse</span><span class="tag">UX/UI</span><span class="tag">IA</span></div>
+        <div style="margin-top:16px;padding:10px 14px;background:var(--surface2);border-radius:var(--r);font-size:0.78rem;color:var(--muted);">
+          <strong style="color:var(--text);">Apport :</strong> Vision métier réelle, communication avec des utilisateurs professionnels
+        </div>
+        <button class="btn btn-o btn-sm" onclick="goto('proj-stage')" style="margin-top:16px;">Voir l'expérience →</button>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:22px;">
+      <div class="card-type">Portfolio · GitHub Pages · HTML / CSS / JS</div>
+      <h3 class="card-title">Ce portfolio — support officiel E5</h3>
+      <div class="grid-2" style="gap:32px;margin-top:16px;">
+        <div>
+          <p class="muted" style="font-size:0.87rem;">Ce site est lui-même une réalisation technique qui couvre les blocs B3 (présence en ligne) et B6 (développement professionnel). Il est conçu en HTML/CSS/JS pur, sans framework, et déployé sur GitHub Pages.</p>
+          <div class="tags" style="margin-top:16px;"><span class="tag tag-a">B3</span><span class="tag tag-a">B6</span><span class="tag">HTML sémantique</span><span class="tag">CSS custom</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span></div>
+        </div>
+        <div>
+          <ul class="skill-list">
+            <li>Navigation multi-pages en JS pur</li>
+            <li>Système de veille avec données embarquées</li>
+            <li>Design responsive mobile/desktop</li>
+            <li>Déployé et accessible en ligne</li>
+            <li>Hébergé sur GitHub — code versionné</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- VEILLE -->
+    <div class="reveal">
+      <span class="label">Bloc B6 — Développement professionnel</span>
+      <h2>Veille technologique — Éco-conception logicielle</h2>
+      <p class="muted mt-16">Comment développer des applications qui consomment moins d'énergie, moins de ressources, et qui contribuent à allonger la durée de vie des terminaux ?</p>
+      <div class="grid-3 mt-24">
+        <div class="skill-group">
+          <div class="skill-icon">📡</div>
+          <div class="skill-title">Sources suivies</div>
+          <ul class="skill-list"><li>GreenIT.fr</li><li>web.dev (Google)</li><li>ARCEP / RGESN gov.fr</li><li>Smashing Magazine</li><li>Boavizta (open source)</li></ul>
+        </div>
+        <div class="skill-group">
+          <div class="skill-icon">🔧</div>
+          <div class="skill-title">Méthode de veille</div>
+          <ul class="skill-list"><li>Flux RSS automatisés</li><li>Validation manuelle des articles</li><li>Catégorisation par thème</li><li>Mise à jour hebdomadaire</li><li>Revue mensuelle des sources</li></ul>
+        </div>
+        <div class="skill-group">
+          <div class="skill-icon">📋</div>
+          <div class="skill-title">Thèmes couverts</div>
+          <ul class="skill-list"><li>Normes & référentiels (RGESN)</li><li>Outils de mesure (Ecoindex, Lighthouse)</li><li>Optimisation front-end</li><li>Back-end sobre</li><li>Sobriété numérique</li></ul>
+        </div>
+      </div>
+      <div class="flex gap-8 fw mt-24">
+        <button class="btn btn-p" onclick="goto('watch')">Consulter les 12 articles →</button>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- STAGE -->
+    <div class="reveal">
+      <span class="label">Expérience en entreprise</span>
+      <h2>Stage — EquiProgress / Horse Planner</h2>
+      <p class="muted mt-16">Application de gestion équestre professionnelle. J'ai travaillé sur l'analyse du besoin, la réflexion UX/UI et l'étude d'intégration d'un agent IA.</p>
+      <div class="info-box mt-16">
+        <p>Le stage m'a apporté une dimension que les projets scolaires ne donnent pas : travailler sur un vrai produit, avec de vrais utilisateurs, dans un contexte métier que je ne connaissais pas. J'ai dû analyser, questionner, m'adapter.</p>
+      </div>
+      <button class="btn btn-o btn-sm mt-24" onclick="goto('proj-stage')">Voir la fiche de stage →</button>
+    </div>
+
+  </section>
+  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a><a onclick="goto('contact')">Contact</a></div></footer>
 </div>
 
 
@@ -1061,21 +1330,21 @@
         <h2 class="mt-8">Zinedine Amor</h2>
         <p class="muted mt-16">Étudiant en BTS SIO option SLAM, en recherche active d'opportunités pour mettre en pratique mes compétences en développement.</p>
         <div class="sources mt-24">
-          <div class="source-item"><div class="source-icon">📧</div><div><div class="source-name">Email</div><div class="source-url">zinedine.amor@email.fr</div></div></div>
-          <div class="source-item"><div class="source-icon">🎓</div><div><div class="source-name">Formation</div><div class="source-url">BTS SIO option SLAM — 2024–2025</div></div></div>
+          <div class="source-item"><div class="source-icon">📧</div><div><div class="source-name">Email</div><div class="source-url"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bbc1d2d5dedfd2d5de95dad6d4c9fbded6dad2d795ddc9">[email&#160;protected]</a></div></div></div>
+          <div class="source-item"><div class="source-icon">🎓</div><div><div class="source-name">Formation</div><div class="source-url">BTS SIO option SLAM — 2024–2026</div></div></div>
         </div>
         <div class="info-box mt-24"><p>Ce portfolio a été conçu comme support d'épreuve BTS SIO SLAM.</p></div>
       </div>
     </div>
   </section>
-  <footer class="footer wrap"><span>© 2025 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
+  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
 </div>
 
 
 <!-- ═══════════════════════════════════════════
      JAVASCRIPT
 ═══════════════════════════════════════════ -->
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 // ── Données de veille (embarquées directement) ──
 const WATCH_ARTICLES = [
   { title: "RGESN : le Référentiel Général d'Écoconception de Services Numériques", url: "https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/", source: "numerique.gouv.fr", category: "referentiel", category_label: "Normes & référentiels", date: "2024-11", summary: "Référentiel officiel du gouvernement français définissant les critères d'écoconception applicables aux services numériques : hébergement, front-end, back-end, stratégie de contenu." },
@@ -1158,8 +1427,10 @@ document.addEventListener('click', e => {
   }
 });
 
-// ── Init ──
-initReveal();
+// ── Init au chargement ──
+window.addEventListener('load', () => {
+  initReveal();
+});
 </script>
 </body>
 </html>
