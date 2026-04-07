@@ -1,1410 +1,989 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zinedine Amor — Portfolio BTS SIO SLAM</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg:         #0D0F14;
-      --surface:    #161A22;
-      --surface2:   #1E2330;
-      --border:     #252B38;
-      --accent:     #4AFA9A;
-      --accent-dim: rgba(74,250,154,0.12);
-      --text:       #E8EAF0;
-      --muted:      #7A8296;
-      --dim:        #4A5166;
-      --serif:      'DM Serif Display', Georgia, serif;
-      --mono:       'DM Mono', monospace;
-      --r:          8px;
-      --rl:         16px;
-      --t:          0.22s ease;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--mono);
-      font-weight: 300;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zinedine AMOR — Portfolio BTS SIO SLAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:   #0a0a0a;
+  --black2:  #111111;
+  --black3:  #1a1a1a;
+  --border:  #242424;
+  --yellow:  #F5C400;
+  --yellow2: #FFD700;
+  --ydim:    rgba(245,196,0,0.10);
+  --yborder: rgba(245,196,0,0.25);
+  --text:    #EBEBEB;
+  --muted:   #888888;
+  --dim:     #444444;
+  --display: 'Syne', sans-serif;
+  --mono:    'IBM Plex Mono', monospace;
+  --sans:    'IBM Plex Sans', sans-serif;
+  --r: 4px;
+  --rl: 8px;
+  --t: 0.18s ease;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+::selection { background: var(--yellow); color: var(--black); }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 2px; }
 
-    /* ── Layout ── */
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10,10,10,0.94);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1140px; margin: 0 auto; padding: 0 28px;
+  height: 60px; display: flex; align-items: center; justify-content: space-between;
+}
+.logo { font-family: var(--display); font-size: 1rem; font-weight: 800; letter-spacing: 0.04em; cursor: pointer; }
+.logo span { color: var(--yellow); }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links a {
+  font-family: var(--mono); font-size: 0.71rem; letter-spacing: 0.1em;
+  color: var(--muted); padding: 6px 14px; cursor: pointer;
+  transition: color var(--t); text-transform: uppercase;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--yellow); }
+.burger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
+.burger span { display: block; width: 22px; height: 1.5px; background: var(--text); }
 
-    /* ── Nav ── */
-    .nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(13,15,20,0.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: 1100px; margin: 0 auto; padding: 0 32px;
-      height: 64px; display: flex; align-items: center; justify-content: space-between;
-    }
-    .logo { font-family: var(--serif); font-size: 1.2rem; cursor: pointer; }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 28px; list-style: none; }
-    .nav-links a {
-      font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted);
-      transition: color var(--t); cursor: pointer;
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-    .burger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
-    .burger span { display: block; width: 24px; height: 2px; background: var(--text); }
+/* PAGES */
+.page { display: none; padding-top: 60px; min-height: 100vh; }
+.page.active { display: block; }
 
-    /* ── Pages ── */
-    .page { display: none; padding-top: 64px; min-height: 100vh; }
-    .page.active { display: block; }
+/* LAYOUT */
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+.sec { padding: 80px 0; }
+.sec-sm { padding: 48px 0; }
 
-    /* ── Sections ── */
-    .sec { padding: 80px 0; }
-    .sec-sm { padding: 48px 0; }
+/* TYPO */
+h1 { font-family: var(--display); font-size: clamp(2.8rem,6vw,5rem); font-weight: 800; line-height: 1.0; letter-spacing: -0.02em; }
+h2 { font-family: var(--display); font-size: clamp(1.5rem,3vw,2.2rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+h3 { font-family: var(--display); font-size: 1.1rem; font-weight: 600; line-height: 1.2; }
+.label {
+  display: inline-block; font-family: var(--mono); font-size: 0.67rem;
+  font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--yellow); margin-bottom: 12px;
+}
+.muted { color: var(--muted); }
+p + p { margin-top: 0.9rem; }
 
-    /* ── Typo ── */
-    h1 { font-family: var(--serif); font-size: clamp(2.2rem,5vw,3.8rem); line-height: 1.15; }
-    h2 { font-family: var(--serif); font-size: clamp(1.6rem,3vw,2.4rem); line-height: 1.2; }
-    h3 { font-family: var(--serif); font-size: 1.2rem; line-height: 1.3; }
-    .label {
-      display: block; font-size: 0.72rem; font-weight: 500;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 10px;
-    }
-    .muted { color: var(--muted); }
-    p + p { margin-top: 1rem; }
+/* HERO */
+.hero { padding: 110px 0 90px; border-bottom: 1px solid var(--border); }
+.hero-grid { display: grid; grid-template-columns: 1fr 300px; gap: 80px; align-items: end; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em;
+  color: var(--yellow); background: var(--ydim); border: 1px solid var(--yborder);
+  padding: 5px 12px; border-radius: 2px; margin-bottom: 32px; text-transform: uppercase;
+}
+.hero-tag::before { content: ''; width: 5px; height: 5px; background: var(--yellow); border-radius: 50%; animation: blink 1.8s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+h1 em { color: var(--yellow); font-style: normal; }
+.hero-sub { font-size: 1rem; color: var(--muted); margin: 18px 0 32px; font-weight: 300; max-width: 520px; line-height: 1.65; }
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-aside { background: var(--black2); border: 1px solid var(--border); padding: 24px; border-radius: var(--rl); }
+.aside-line { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.8rem; }
+.aside-line:last-child { border-bottom: none; }
+.aside-key { font-family: var(--mono); color: var(--muted); font-size: 0.65rem; letter-spacing: 0.08em; flex-shrink: 0; }
+.aside-val { color: var(--text); font-weight: 400; text-align: right; margin-left: 12px; font-size: 0.78rem; }
+.aside-val a { color: var(--yellow); transition: opacity var(--t); }
+.aside-val a:hover { opacity: 0.7; }
 
-    /* ── Hero ── */
-    .hero { padding: 110px 0 80px; position: relative; overflow: hidden; }
-    .hero::before {
-      content: ''; position: absolute; top: -150px; right: -150px;
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(74,250,154,0.07) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent-dim); border: 1px solid rgba(74,250,154,0.3);
-      color: var(--accent); font-size: 0.74rem; font-weight: 500;
-      letter-spacing: 0.1em; padding: 6px 14px; border-radius: 100px; margin-bottom: 28px;
-    }
-    .hero-tag::before {
-      content: ''; width: 6px; height: 6px; background: var(--accent);
-      border-radius: 50%; animation: pulse 2s infinite;
-    }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
-    h1 em { font-style: italic; color: var(--accent); }
-    .hero-sub { font-size: clamp(1rem,2vw,1.25rem); color: var(--muted); margin: 12px 0 20px; }
-    .hero-desc { max-width: 520px; color: var(--muted); font-size: 0.95rem; margin-bottom: 40px; }
-    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: var(--r);
+  font-family: var(--mono); font-size: 0.73rem; font-weight: 500;
+  letter-spacing: 0.08em; cursor: pointer; border: none;
+  transition: all var(--t); text-transform: uppercase;
+}
+.btn-y { background: var(--yellow); color: var(--black); }
+.btn-y:hover { background: var(--yellow2); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(245,196,0,0.28); }
+.btn-o { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-o:hover { border-color: var(--yellow); color: var(--yellow); transform: translateY(-1px); }
+.btn-sm { padding: 7px 13px; font-size: 0.67rem; }
 
-    /* ── Boutons ── */
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 24px; border-radius: var(--r);
-      font-family: var(--mono); font-size: 0.82rem; font-weight: 500;
-      letter-spacing: 0.06em; cursor: pointer; border: none; transition: all var(--t);
-    }
-    .btn-p { background: var(--accent); color: #0D0F14; }
-    .btn-p:hover { background: #6dfbb0; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(74,250,154,0.25); }
-    .btn-o { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-o:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-    .btn-sm { padding: 8px 16px; font-size: 0.75rem; }
+/* CARD GRID */
+.grid-bordered { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); border: 1px solid var(--border); }
+.card {
+  background: var(--black2); padding: 30px;
+  position: relative; overflow: hidden; transition: background var(--t);
+  border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--yellow); transition: width 0.3s ease; }
+.card:hover { background: var(--black3); }
+.card:hover::after { width: 100%; }
+.card-type { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--yellow); margin-bottom: 10px; }
+.card-title { font-family: var(--display); font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; line-height: 1.2; }
+.card-desc { color: var(--muted); font-size: 0.84rem; line-height: 1.65; margin-bottom: 18px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.tag { font-family: var(--mono); font-size: 0.61rem; letter-spacing: 0.06em; background: var(--black3); border: 1px solid var(--border); color: var(--dim); padding: 3px 8px; border-radius: 2px; text-transform: uppercase; }
+.tag-y { background: var(--ydim); border-color: var(--yborder); color: var(--yellow); }
 
-    /* ── Cards projets ── */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--rl); padding: 28px; position: relative;
-      transition: border-color var(--t), transform var(--t); overflow: hidden;
-    }
-    .card::before {
-      content: ''; position: absolute; top: 0; left: 0;
-      width: 3px; height: 100%; background: var(--accent); opacity: 0; transition: opacity var(--t);
-    }
-    .card:hover { border-color: rgba(74,250,154,0.3); transform: translateY(-3px); }
-    .card:hover::before { opacity: 1; }
-    .card-type { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-    .card-title { font-family: var(--serif); font-size: 1.25rem; margin-bottom: 10px; }
-    .card-desc { color: var(--muted); font-size: 0.87rem; line-height: 1.65; margin-bottom: 20px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
-    .tag { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); font-size: 0.71rem; padding: 4px 10px; border-radius: 4px; }
-    .tag-a { background: var(--accent-dim); border-color: rgba(74,250,154,0.3); color: var(--accent); }
+/* SEC HEAD */
+.sec-head { margin-bottom: 44px; }
+.sec-head p { color: var(--muted); max-width: 540px; margin-top: 10px; font-size: 0.92rem; }
 
-    /* ── Compétences ── */
-    .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rl); padding: 22px; }
-    .skill-icon { font-size: 1.3rem; margin-bottom: 10px; }
-    .skill-title { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-    .skill-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-    .skill-list li { font-size: 0.84rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-    .skill-list li::before { content: '—'; color: var(--accent); font-size: 0.75rem; }
+/* SEPARATOR */
+.sep { height: 1px; background: var(--border); margin: 52px 0; }
 
-    /* ── Section titre ── */
-    .sec-head { margin-bottom: 48px; }
-    .sec-head p { color: var(--muted); max-width: 540px; margin-top: 10px; }
+/* BACK */
+.back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--muted); cursor: pointer; transition: color var(--t); text-transform: uppercase; margin-bottom: 28px; }
+.back:hover { color: var(--yellow); }
 
-    /* ── Info box ── */
-    .info-box {
-      background: var(--accent-dim); border: 1px solid rgba(74,250,154,0.25);
-      border-left: 3px solid var(--accent); border-radius: var(--r); padding: 18px 22px; margin: 24px 0;
-    }
-    .info-box p { font-size: 0.88rem; color: var(--text); }
+/* PROJ HERO */
+.proj-hero { padding: 76px 0 56px; border-bottom: 1px solid var(--border); }
+.proj-meta { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 26px; }
+.meta-item { display: flex; flex-direction: column; gap: 3px; }
+.meta-k { font-family: var(--mono); font-size: 0.61rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.meta-v { font-size: 0.84rem; font-weight: 400; }
 
-    /* ── Architecture / code ── */
-    .arch {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--rl); padding: 28px; font-family: var(--mono);
-      font-size: 0.81rem; line-height: 2; color: var(--muted); overflow-x: auto; margin-top: 20px;
-    }
-    .arch .hl { color: var(--accent); }
-    .code-block {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
-      padding: 18px 22px; font-family: var(--mono); font-size: 0.81rem;
-      line-height: 1.85; color: #a8d8b9; overflow-x: auto; margin: 14px 0;
-    }
-    .code-block .cm { color: var(--dim); }
-    .code-block .kw { color: #7EC8E3; }
-    .code-block .st { color: var(--accent); }
+/* CB */
+.cb { max-width: 760px; }
+.cb ul { list-style: none; padding: 0; margin-top: 14px; }
+.cb ul li { padding: 9px 0 9px 18px; position: relative; color: var(--muted); font-size: 0.87rem; border-bottom: 1px solid var(--border); }
+.cb ul li::before { content: '—'; position: absolute; left: 0; color: var(--yellow); font-size: 0.75rem; }
+.cb p.muted { font-size: 0.88rem; line-height: 1.75; }
 
-    /* ── Timeline ── */
-    .timeline { padding-left: 28px; position: relative; }
-    .timeline::before { content:''; position:absolute; left:0; top:8px; bottom:8px; width:1px; background:var(--border); }
-    .tl-item { position:relative; margin-bottom:36px; }
-    .tl-item::before { content:''; position:absolute; left:-32px; top:8px; width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--accent-dim); }
-    .tl-label { font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin-bottom:3px; }
-    .tl-title { font-family:var(--serif); font-size:1.05rem; margin-bottom:6px; }
-    .tl-text { font-size:0.87rem; color:var(--muted); }
+/* INFO BOX */
+.info-box { background: var(--ydim); border: 1px solid var(--yborder); border-left: 3px solid var(--yellow); border-radius: var(--r); padding: 14px 18px; margin: 18px 0; }
+.info-box p { font-size: 0.84rem; color: var(--text); }
 
-    /* ── Veille filtres ── */
-    .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:36px; }
-    .filter-btn {
-      background:var(--surface); border:1px solid var(--border); color:var(--muted);
-      font-family:var(--mono); font-size:0.74rem; padding:7px 15px; border-radius:100px;
-      cursor:pointer; transition:all var(--t); letter-spacing:0.06em;
-    }
-    .filter-btn:hover, .filter-btn.active { border-color:var(--accent); color:var(--accent); background:var(--accent-dim); }
+/* CODE / ARCH */
+.arch { background: var(--black2); border: 1px solid var(--border); border-radius: var(--r); padding: 22px 26px; font-family: var(--mono); font-size: 0.76rem; line-height: 2; color: var(--muted); overflow-x: auto; margin: 14px 0; }
+.arch .hl { color: var(--yellow); }
+.arch .st { color: #9BE59B; }
+.code { background: var(--black2); border: 1px solid var(--border); border-radius: var(--r); padding: 18px 22px; font-family: var(--mono); font-size: 0.76rem; line-height: 1.9; color: var(--muted); overflow-x: auto; margin: 14px 0; }
+.code .hl { color: var(--yellow); }
+.code .kw { color: #7EC8E3; }
+.code .st { color: #9BE59B; }
+.code .cm { color: var(--dim); }
+.ic { font-family: var(--mono); font-size: 0.82em; color: var(--yellow); background: var(--ydim); padding: 2px 6px; border-radius: 2px; }
 
-    /* ── Watch cards ── */
-    .watch-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:18px; }
-    .wcard {
-      background:var(--surface); border:1px solid var(--border); border-radius:var(--rl);
-      padding:22px; display:flex; flex-direction:column; gap:10px;
-      transition:border-color var(--t),transform var(--t);
-    }
-    .wcard:hover { border-color:rgba(74,250,154,0.3); transform:translateY(-2px); }
-    .wcat { font-size:0.68rem; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); }
-    .wtitle { font-family:var(--serif); font-size:0.97rem; line-height:1.4; }
-    .wsummary { font-size:0.82rem; color:var(--muted); line-height:1.6; flex:1; }
-    .wfooter { display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid var(--border); }
-    .wsource { font-size:0.7rem; color:var(--dim); }
-    .wlink { font-size:0.7rem; color:var(--accent); transition:opacity var(--t); }
-    .wlink:hover { opacity:0.7; }
+/* COMPARE */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.compare-box { background: var(--black2); border: 1px solid var(--border); border-radius: var(--r); padding: 18px; }
+.compare-box.accent { border-color: var(--yborder); }
+.compare-title { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; color: var(--muted); }
+.compare-title.y { color: var(--yellow); }
+.compare-box ul { margin-top: 0; }
 
-    /* ── Comment ça marche — étapes ── */
-    .how-step { display:grid; grid-template-columns:52px 1fr; gap:22px; margin-bottom:44px; }
-    .how-num {
-      width:52px; height:52px; background:var(--accent-dim); border:1px solid rgba(74,250,154,0.3);
-      border-radius:var(--r); display:flex; align-items:center; justify-content:center;
-      font-family:var(--serif); font-size:1.3rem; color:var(--accent); flex-shrink:0;
-    }
-    .how-content h3 { margin-bottom:7px; }
-    .how-content p { color:var(--muted); font-size:0.87rem; }
+/* TIMELINE */
+.timeline { padding-left: 22px; position: relative; }
+.timeline::before { content:''; position:absolute; left:0; top:8px; bottom:8px; width:1px; background:var(--border); }
+.tl-item { position:relative; margin-bottom:32px; }
+.tl-item::before { content:''; position:absolute; left:-26px; top:7px; width:7px; height:7px; border-radius:50%; background:var(--yellow); box-shadow:0 0 0 3px var(--ydim); }
+.tl-date { font-family:var(--mono); font-size:0.63rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--yellow); margin-bottom:3px; }
+.tl-title { font-family:var(--display); font-size:0.98rem; font-weight:600; margin-bottom:5px; }
+.tl-text { font-size:0.84rem; color:var(--muted); line-height:1.65; }
 
-    /* ── Sources ── */
-    .sources { display:flex; flex-direction:column; gap:11px; }
-    .source-item {
-      display:flex; align-items:flex-start; gap:14px;
-      background:var(--surface); border:1px solid var(--border); border-radius:var(--r);
-      padding:14px 18px; transition:border-color var(--t);
-    }
-    .source-item:hover { border-color:rgba(74,250,154,0.3); }
-    .source-icon { width:34px; height:34px; background:var(--accent-dim); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
-    .source-name { font-size:0.88rem; margin-bottom:2px; }
-    .source-url { font-size:0.73rem; color:var(--dim); }
-    .source-badge { margin-left:auto; font-size:0.67rem; padding:3px 8px; border-radius:4px; background:var(--accent-dim); color:var(--accent); white-space:nowrap; align-self:center; }
+/* SKILL GRID */
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 1px; border: 1px solid var(--border); }
+.skill-item { background: var(--black2); padding: 20px 22px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.skill-icon { font-size: 1.2rem; margin-bottom: 9px; }
+.skill-name { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--yellow); margin-bottom: 10px; }
+.skill-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.skill-list li { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.skill-list li::before { content: '·'; color: var(--yellow); font-size: 1.2rem; line-height: 0; }
 
-    /* ── Back link ── */
-    .back-link { display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:0.78rem; margin-bottom:28px; cursor:pointer; transition:color var(--t); }
-    .back-link:hover { color:var(--accent); }
+/* COMP TABLE */
+.comp-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+.comp-table th { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--yellow); background: var(--black2); padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--yellow); }
+.comp-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--muted); vertical-align: top; }
+.comp-table td:first-child { color: var(--text); font-weight: 400; }
+.comp-table tr:hover td { background: var(--black2); }
+.badge { display: inline-block; font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 6px; border-radius: 2px; background: var(--ydim); border: 1px solid var(--yborder); color: var(--yellow); }
 
-    /* ── Project hero ── */
-    .proj-hero { padding:100px 0 64px; border-bottom:1px solid var(--border); }
-    .proj-meta { display:flex; flex-wrap:wrap; gap:22px; margin-top:28px; }
-    .meta-item { display:flex; flex-direction:column; gap:3px; }
-    .meta-label { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--dim); }
-    .meta-val { font-size:0.86rem; }
+/* STAGE CARD */
+.stage-card { background: var(--black2); border: 1px solid var(--border); border-radius: var(--rl); padding: 32px; position: relative; overflow: hidden; }
+.stage-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--yellow); }
+.stage-num { font-family: var(--display); font-size: 4rem; font-weight: 800; color: var(--border); position: absolute; top: 12px; right: 22px; line-height: 1; user-select: none; }
 
-    /* ── Divider ── */
-    hr { border:none; border-top:1px solid var(--border); margin:52px 0; }
+/* VEILLE */
+.watch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 1px; border: 1px solid var(--border); }
+.wcard { background: var(--black2); padding: 22px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; transition: background var(--t); }
+.wcard:hover { background: var(--black3); }
+.wcat { font-family: var(--mono); font-size: 0.61rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--yellow); }
+.wtitle { font-family: var(--display); font-size: 0.93rem; font-weight: 600; line-height: 1.35; }
+.wsummary { font-size: 0.8rem; color: var(--muted); line-height: 1.6; flex: 1; }
+.wfooter { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border); }
+.wsource { font-family: var(--mono); font-size: 0.63rem; color: var(--dim); }
+.wlink { font-family: var(--mono); font-size: 0.63rem; color: var(--yellow); transition: opacity var(--t); }
+.wlink:hover { opacity: 0.7; }
+.filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 26px; }
+.filter-btn { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--black2); border: 1px solid var(--border); color: var(--muted); padding: 6px 13px; cursor: pointer; transition: all var(--t); border-radius: 2px; }
+.filter-btn:hover, .filter-btn.active { border-color: var(--yellow); color: var(--yellow); background: var(--ydim); }
 
-    /* ── Content block ── */
-    .cb { max-width:720px; margin:0 auto; }
-    .cb ul { list-style:none; padding:0; }
-    .cb ul li { padding:8px 0 8px 18px; position:relative; color:var(--muted); font-size:0.88rem; border-bottom:1px solid var(--border); }
-    .cb ul li::before { content:'›'; position:absolute; left:0; color:var(--accent); }
+/* CONTACT */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
+.cform { display: flex; flex-direction: column; gap: 14px; }
+.fg { display: flex; flex-direction: column; gap: 6px; }
+.fg label { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.fg input, .fg textarea { background: var(--black2); border: 1px solid var(--border); border-radius: var(--r); color: var(--text); font-family: var(--sans); font-size: 0.88rem; padding: 10px 13px; transition: border-color var(--t); resize: vertical; }
+.fg input:focus, .fg textarea:focus { outline: none; border-color: var(--yellow); }
+.source-item { display: flex; align-items: center; gap: 13px; padding: 13px 15px; background: var(--black2); border: 1px solid var(--border); border-radius: var(--r); transition: border-color var(--t); margin-bottom: 9px; }
+.source-item:hover { border-color: var(--yborder); }
+.source-icon { width: 34px; height: 34px; background: var(--ydim); border-radius: var(--r); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+.source-name { font-size: 0.84rem; font-weight: 400; }
+.source-val { font-family: var(--mono); font-size: 0.69rem; color: var(--muted); }
 
-    /* ── Screenshot placeholders ── */
-    .screenshots { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px; }
-    .shot-ph {
-      background:var(--surface); border:2px dashed var(--border); border-radius:var(--rl);
-      height:180px; display:flex; align-items:center; justify-content:center;
-      color:var(--dim); font-size:0.78rem;
-    }
+/* FOOTER */
+.footer { background: var(--black2); border-top: 1px solid var(--border); padding: 28px 0; }
+.footer-inner { max-width: 1140px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-inner span { font-family: var(--mono); font-size: 0.66rem; color: var(--dim); letter-spacing: 0.08em; }
+.footer-links { display: flex; gap: 18px; }
+.footer-links a { font-family: var(--mono); font-size: 0.66rem; color: var(--muted); cursor: pointer; transition: color var(--t); letter-spacing: 0.06em; }
+.footer-links a:hover { color: var(--yellow); }
 
-    /* ── Comparaison SQL/NoSQL ── */
-    .compare { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:22px; }
-    .compare-box { background:var(--surface); border:1px solid var(--border); border-radius:var(--r); padding:18px; }
-    .compare-box.green { border-color:rgba(74,250,154,0.3); }
-    .compare-title { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px; }
+/* UTILS */
+.mt-8{margin-top:8px} .mt-12{margin-top:12px} .mt-16{margin-top:16px}
+.mt-24{margin-top:24px} .mt-32{margin-top:32px} .mt-40{margin-top:40px}
+.flex{display:flex} .gap-8{gap:8px} .fw{flex-wrap:wrap}
+.text-yellow{color:var(--yellow)}
 
-    /* ── Contact ── */
-    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
-    .cform { display:flex; flex-direction:column; gap:18px; }
-    .fg { display:flex; flex-direction:column; gap:7px; }
-    .fg label { font-size:0.73rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
-    .fg input, .fg textarea {
-      background:var(--surface); border:1px solid var(--border); border-radius:var(--r);
-      color:var(--text); font-family:var(--mono); font-size:0.87rem; padding:11px 15px; transition:border-color var(--t); resize:vertical;
-    }
-    .fg input:focus, .fg textarea:focus { outline:none; border-color:var(--accent); }
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.reveal.in { opacity: 1; transform: none; }
 
-    /* ── Footer ── */
-    .footer {
-      background:var(--surface); border-top:1px solid var(--border); padding:36px 0;
-      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;
-    }
-    .footer span { font-size:0.76rem; color:var(--dim); }
-    .footer-links { display:flex; gap:22px; }
-    .footer-links a { font-size:0.76rem; color:var(--muted); transition:color var(--t); cursor:pointer; }
-    .footer-links a:hover { color:var(--accent); }
-
-    /* ── Utilitaires ── */
-    .flex { display:flex; } .gap-8 { gap:8px; } .fw { flex-wrap:wrap; }
-    .mt-8{margin-top:8px} .mt-16{margin-top:16px} .mt-24{margin-top:24px} .mt-32{margin-top:32px} .mt-40{margin-top:40px}
-    .text-accent { color:var(--accent); }
-    .inline-code { color:var(--accent); background:var(--accent-dim); padding:2px 7px; border-radius:3px; font-size:0.85em; }
-
-    /* ── Responsive ── */
-    @media(max-width:768px){
-      .nav-links { display:none; }
-      .nav-links.open {
-        display:flex; flex-direction:column; position:absolute; top:64px; left:0; right:0;
-        background:var(--surface); border-bottom:1px solid var(--border); padding:22px 28px; gap:18px;
-      }
-      .burger { display:flex; }
-      .grid-2, .contact-grid, .compare { grid-template-columns:1fr; }
-      .screenshots { grid-template-columns:1fr; }
-      .sec { padding:52px 0; }
-    }
-
-    /* ── Reveal animation ── */
-    .reveal { opacity:0; transform:translateY(18px); transition:opacity 0.5s ease, transform 0.5s ease; }
-    .reveal.in { opacity:1; transform:none; }
-  </style>
+/* RESPONSIVE */
+@media(max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-aside { display: none; }
+  .compare, .contact-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--black2); border-bottom: 1px solid var(--border); padding: 18px 24px; gap: 14px; }
+  .burger { display: flex; }
+  .sec { padding: 50px 0; }
+  h1 { font-size: 2.4rem; }
+}
+</style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════
-     NAVIGATION
-═══════════════════════════════════════════ -->
+<!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
-    <div class="logo" onclick="goto('home')">Zinedine <span>Amor</span></div>
+    <div class="logo" onclick="goto('home')">Z<span>.</span>AMOR</div>
     <ul class="nav-links" id="navlinks">
       <li><a onclick="goto('home')" data-page="home">Accueil</a></li>
-      <li><a onclick="goto('about')" data-page="about">À propos</a></li>
-      <li><a onclick="goto('skills')" data-page="skills">Compétences</a></li>
+      <li><a onclick="goto('about')" data-page="about">Profil</a></li>
       <li><a onclick="goto('projects')" data-page="projects">Projets</a></li>
-      <li><a onclick="goto('e5')" data-page="e5" style="color:var(--accent);font-weight:500;">Épreuve E5</a></li>
+      <li><a onclick="goto('stages')" data-page="stages">Stages</a></li>
       <li><a onclick="goto('watch')" data-page="watch">Veille</a></li>
-      <li><a onclick="goto('contact')" data-page="contact">Contact</a></li>
+      <li><a onclick="goto('e5e6')" data-page="e5e6" style="color:var(--yellow)">E5 / E6</a></li>
     </ul>
-    <button class="burger" id="burger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
 
-<!-- ═══════════════════════════════════════════
-     PAGE : ACCUEIL
-═══════════════════════════════════════════ -->
+<!-- ═══════════ PAGE ACCUEIL ═══════════ -->
 <div class="page active" id="page-home">
   <section class="hero wrap">
-    <div class="hero-tag">BTS SIO — Option SLAM · 2025–2026</div>
-    <h1>Zinedine <em>Amor</em></h1>
-    <p class="hero-sub">Développeur en formation · PHP, Python, SQL, NoSQL</p>
-    <p class="hero-desc">
-      Étudiant en BTS SIO option SLAM, je conçois des applications web structurées,
-      je manipule des bases de données relationnelles et orientées document,
-      et je m'intéresse à l'éco-conception logicielle comme sujet de veille active.
-    </p>
-    <div class="hero-btns">
-      <button class="btn btn-p" onclick="goto('projects')">Voir mes projets</button>
-      <button class="btn btn-o" onclick="goto('e5')">📋 Épreuve E5</button>
-      <button class="btn btn-o" onclick="goto('watch')">Ma veille technologique</button>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag">BTS SIO · Option SLAM · Session 2026</div>
+        <h1>Zinedine<br><em>AMOR</em></h1>
+        <p class="hero-sub">Développeur web en formation — Python Flask, PHP CodeIgniter 4, MongoDB, MySQL. Lycée René Descartes, Champs-sur-Marne.</p>
+        <div class="hero-btns">
+          <button class="btn btn-y" onclick="goto('e5e6')">Épreuves E5 / E6 →</button>
+          <button class="btn btn-o" onclick="goto('projects')">Mes projets</button>
+          <button class="btn btn-o" onclick="goto('about')">Mon profil</button>
+        </div>
+      </div>
+      <div class="hero-aside reveal">
+        <div class="aside-line"><span class="aside-key">Formation</span><span class="aside-val">BTS SIO SLAM</span></div>
+        <div class="aside-line"><span class="aside-key">Session</span><span class="aside-val">2026</span></div>
+        <div class="aside-line"><span class="aside-key">Lycée</span><span class="aside-val">René Descartes, Champs/Marne</span></div>
+        <div class="aside-line"><span class="aside-key">GitHub</span><span class="aside-val"><a href="https://github.com/zinedineamor" target="_blank">zinedineamor ↗</a></span></div>
+        <div class="aside-line"><span class="aside-key">LinkedIn</span><span class="aside-val"><a href="https://www.linkedin.com/in/zinedine-amor-441492311/" target="_blank">Profil ↗</a></span></div>
+        <div class="aside-line"><span class="aside-key">Email</span><span class="aside-val"><a href="mailto:zinedineamor.pro@gmail.com">zinedineamor.pro@gmail.com</a></span></div>
+      </div>
     </div>
   </section>
 
   <section class="sec wrap">
     <div class="sec-head reveal">
-      <span class="label">Projets principaux</span>
-      <h2>Ce que j'ai conçu et développé</h2>
-      <p>Deux projets techniques au cœur de mon BTS : une application en équipe avec CodeIgniter, et un projet individuel Python avec MongoDB.</p>
+      <span class="label">Épreuve E6 — Situations professionnelles officielles</span>
+      <h2>Projets présentés au jury</h2>
+      <p>Les deux réalisations qui constituent mon dossier E6 SLAM.</p>
     </div>
-    <div class="grid-3">
-      <article class="card reveal">
-        <div class="card-type">Projet d'équipe · BTS SIO</div>
-        <h3 class="card-title">Gestion de colloques — Application MVC</h3>
-        <p class="card-desc">Application web complète en équipe avec CodeIgniter. Authentification, inscription de participants, création d'événements, base relationnelle.</p>
+    <div class="grid-bordered reveal">
+      <div class="card">
+        <div class="card-type">Situation 1 · Individuel · Python / Flask</div>
+        <h3 class="card-title">CVVEN Wave — Playlist collaborative</h3>
+        <p class="card-desc">Application web de lecture musicale synchronisée en temps réel. Salons d'écoute, playlists collaboratives, WebSockets, comptes utilisateurs, sécurité bcrypt. Développée seul de A à Z.</p>
         <div class="tags">
-          <span class="tag tag-a">PHP</span><span class="tag tag-a">CodeIgniter</span>
-          <span class="tag">MySQL</span><span class="tag">MVC</span>
+          <span class="tag tag-y">Python</span><span class="tag tag-y">Flask</span><span class="tag tag-y">MongoDB</span>
+          <span class="tag">WebSockets</span><span class="tag">Flask-SocketIO</span><span class="tag">Jinja2</span>
         </div>
-        <button class="btn btn-o btn-sm" onclick="goto('proj-equipe')">Voir le projet →</button>
-      </article>
-      <article class="card reveal">
-        <div class="card-type">Projet individuel · BTS SIO</div>
-        <h3 class="card-title">Gestionnaire d'événements — Python & MongoDB</h3>
-        <p class="card-desc">Application backend développée seul. Gestion d'événements stockés en NoSQL MongoDB via Python. Compréhension SQL vs NoSQL en pratique.</p>
+        <button class="btn btn-y btn-sm" onclick="goto('proj-wave')">Voir la fiche E6 →</button>
+      </div>
+      <div class="card">
+        <div class="card-type">Situation 2 · Groupe · PHP / CodeIgniter 4</div>
+        <h3 class="card-title">Système de réservation d'hôtel</h3>
+        <p class="card-desc">Application hôtelière complète — chambres, réservations, admin. Ma contribution : module d'authentification complet (login/logout, sessions, filtres AuthFilter & AdminFilter).</p>
         <div class="tags">
-          <span class="tag tag-a">Python</span><span class="tag tag-a">MongoDB</span>
-          <span class="tag">NoSQL</span><span class="tag">CRUD</span>
+          <span class="tag tag-y">PHP</span><span class="tag tag-y">CodeIgniter 4</span><span class="tag">MySQL</span>
+          <span class="tag">Bootstrap 5</span><span class="tag">MVC</span>
         </div>
-        <button class="btn btn-o btn-sm" onclick="goto('proj-solo')">Voir le projet →</button>
-      </article>
-      <article class="card reveal">
-        <div class="card-type">Stage · Expérience complémentaire</div>
-        <h3 class="card-title">EquiProgress / Horse Planner</h3>
-        <p class="card-desc">Analyse fonctionnelle, réflexion UX/UI et étude d'un agent IA intégré dans une application de gestion équestre.</p>
-        <div class="tags">
-          <span class="tag">UX/UI</span><span class="tag">Analyse</span><span class="tag">Agent IA</span>
-        </div>
-        <button class="btn btn-o btn-sm" onclick="goto('proj-stage')">Voir l'expérience →</button>
-      </article>
-    </div>
-  </section>
-
-  <section class="sec wrap">
-    <div class="card reveal" style="padding: 48px;">
-      <div class="grid-2">
-        <div>
-          <span class="label">Veille technologique</span>
-          <h2>Éco-conception logicielle</h2>
-          <p class="muted mt-16">Comment développer des applications qui consomment moins d'énergie, moins de ressources serveur, et qui contribuent à allonger la durée de vie des terminaux utilisateurs ?</p>
-          <p class="muted">Ma veille est structurée par catégories, alimentée par des sources institutionnelles et des flux RSS.</p>
-          <div class="flex gap-8 fw mt-24">
-            <button class="btn btn-p" onclick="goto('watch')">Consulter la veille</button>
-            <button class="btn btn-o" onclick="goto('watch-how')">Comment ça fonctionne</button>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div class="info-box"><p>📋 <strong>Normes & référentiels</strong> — RGESN, GreenIT, Ecoindex</p></div>
-          <div class="info-box"><p>⚙️ <strong>Outils de mesure</strong> — Ecoindex, Lighthouse, WebPageTest</p></div>
-          <div class="info-box"><p>🖥️ <strong>Optimisation front-end</strong> — compression, lazy loading, CSS sobre</p></div>
-          <div class="info-box"><p>🗄️ <strong>Back-end & infrastructure</strong> — hébergement sobre, requêtes optimisées</p></div>
-        </div>
+        <button class="btn btn-y btn-sm" onclick="goto('proj-hotel')">Voir la fiche E6 →</button>
       </div>
     </div>
   </section>
 
-  <footer class="footer wrap"><span>© 2026 Zinedine Amor — BTS SIO SLAM</span>
-    <div class="footer-links">
-      <a onclick="goto('projects')">Projets</a>
-      <a onclick="goto('watch')">Veille</a>
-      <a onclick="goto('contact')">Contact</a>
+  <section class="sec-sm wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--border)" class="reveal">
+      <div class="card" style="cursor:pointer" onclick="goto('stages')">
+        <div class="card-type">Stages professionnels</div>
+        <h3 class="card-title">2 expériences en entreprise</h3>
+        <p class="card-desc" style="margin-bottom:0">Allianz Partners — cybersécurité (1ère année) · Cavalons / EquiProgress — analyse, UX/UI, IA (2ème année)</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="goto('watch')">
+        <div class="card-type">Veille technologique</div>
+        <h3 class="card-title">Éco-conception logicielle</h3>
+        <p class="card-desc" style="margin-bottom:0">Suivi actif depuis octobre 2024 — 18 sources référencées, articles classés par catégorie.</p>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <footer class="footer"><div class="footer-inner"><span>© 2026 Zinedine AMOR · BTS SIO SLAM</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('stages')">Stages</a><a onclick="goto('watch')">Veille</a><a onclick="goto('e5e6')">E5/E6</a></div></div></footer>
 </div>
 
 
-<!-- ═══════════════════════════════════════════
-     PAGE : À PROPOS
-═══════════════════════════════════════════ -->
+<!-- ═══════════ PROFIL ═══════════ -->
 <div class="page" id="page-about">
   <section class="proj-hero wrap">
-    <span class="label">À propos</span>
-    <h1>Un profil honnête,<br><em>en progression.</em></h1>
+    <span class="label">Profil & compétences</span>
+    <h1>Qui<br><em>suis-je ?</em></h1>
   </section>
   <section class="sec wrap">
-    <div class="grid-2">
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:52px;align-items:start">
       <div class="reveal">
-        <span class="label">Mon parcours</span>
-        <h2 class="mt-16">Formation</h2>
-        <div class="timeline mt-24">
+        <span class="label">Parcours</span>
+        <h2 class="mt-12">Formation & expérience</h2>
+        <div class="timeline mt-32">
           <div class="tl-item">
-            <div class="tl-label">2024–2026</div>
+            <div class="tl-date">2024 — 2026</div>
             <div class="tl-title">BTS SIO — option SLAM</div>
-            <p class="tl-text">Développement d'applications, bases de données relationnelles et documentaires, architecture logicielle, travail en équipe et en autonomie.</p>
+            <p class="tl-text">Lycée René Descartes, Champs-sur-Marne. Développement d'applications web, bases de données SQL et NoSQL, architecture MVC, travail en équipe et en autonomie.</p>
           </div>
           <div class="tl-item">
-            <div class="tl-label">2022–2024</div>
-            <div class="tl-title">Bac STI2D — obtenu en 2024</div>
-            <p class="tl-text">Sciences et Technologies de l'Industrie et du Développement Durable. Première approche des systèmes numériques et de la logique technique.</p>
+            <div class="tl-date">Jan. — Mars 2026</div>
+            <div class="tl-title">Stage 2ème année — Cavalons</div>
+            <p class="tl-text">Analyse fonctionnelle, conception UX/UI Figma, étude d'intégration d'un agent IA (RAG, LLM) pour EquiProgress / Horse Planner.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Juin 2025</div>
+            <div class="tl-title">Stage 1ère année — Allianz Partners</div>
+            <p class="tl-text">Cybersécurité & data management. Power Automate, campagne phishing (Phishme). Découverte des métiers RSSI, DPO, IAM dans un environnement international anglophone.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2022 — 2024</div>
+            <div class="tl-title">Bac STI2D — obtenu 2024</div>
+            <p class="tl-text">Sciences et Technologies de l'Industrie et du Développement Durable. Lycée René Descartes.</p>
           </div>
         </div>
       </div>
       <div class="reveal">
-        <span class="label">Mon profil</span>
-        <h2 class="mt-16">Qui suis-je ?</h2>
-        <p class="muted mt-16">Je m'appelle Zinedine Amor. Je suis en BTS SIO option SLAM, une formation centrée sur le développement d'applications et la gestion de bases de données.</p>
-        <p class="muted">Mon profil est orienté développement : j'aime comprendre comment une application fonctionne, comment elle est structurée, et comment elle traite les données.</p>
-        <p class="muted">Je travaille en PHP avec CodeIgniter, en Python, et j'ai appris à manipuler des bases SQL et NoSQL (MongoDB). Je suis également curieux de la partie UX/UI et de l'éco-conception logicielle.</p>
-        <div class="info-box">
-          <p>Ce portfolio ne cherche pas à survendre. Il présente ce que j'ai réellement développé, ce que j'ai appris, et comment je l'explique.</p>
+        <span class="label">Contact</span>
+        <div style="margin-top:14px">
+          <div class="source-item"><div class="source-icon">📧</div><div><div class="source-name">Email</div><div class="source-val">zinedineamor.pro@gmail.com</div></div></div>
+          <div class="source-item"><div class="source-icon">🐙</div><div><div class="source-name">GitHub</div><div class="source-val"><a href="https://github.com/zinedineamor" target="_blank" style="color:var(--yellow)">github.com/zinedineamor</a></div></div></div>
+          <div class="source-item"><div class="source-icon">💼</div><div><div class="source-name">LinkedIn</div><div class="source-val"><a href="https://www.linkedin.com/in/zinedine-amor-441492311/" target="_blank" style="color:var(--yellow)">zinedine-amor-441492311</a></div></div></div>
+          <div class="source-item"><div class="source-icon">🎓</div><div><div class="source-name">Établissement</div><div class="source-val">Lycée René Descartes, Champs-sur-Marne</div></div></div>
+        </div>
+        <div class="info-box" style="margin-top:20px">
+          <p>Ce portfolio est le support officiel de mes épreuves E5 et E6. Il présente honnêtement ce que j'ai développé et appris.</p>
         </div>
       </div>
     </div>
-    <hr>
+
+    <div class="sep"></div>
+
     <div class="reveal">
-      <span class="label">Centres d'intérêt</span>
-      <h2 class="mt-8">Ce que j'explore</h2>
-      <div class="grid-3 mt-24">
-        <div class="skill-group"><div class="skill-icon">🏗️</div><div class="skill-title">Architecture</div><ul class="skill-list"><li>Pattern MVC</li><li>Séparation des couches</li><li>Logique métier</li></ul></div>
-        <div class="skill-group"><div class="skill-icon">🗄️</div><div class="skill-title">Bases de données</div><ul class="skill-list"><li>SQL relationnel</li><li>NoSQL documentaire</li><li>Différences d'approche</li></ul></div>
-        <div class="skill-group"><div class="skill-icon">🔍</div><div class="skill-title">Veille</div><ul class="skill-list"><li>Éco-conception logicielle</li><li>IA appliquée</li><li>Bonnes pratiques</li></ul></div>
+      <span class="label">Compétences techniques</span>
+      <h2 class="mt-12">Ce que je maîtrise</h2>
+      <div class="skill-grid mt-28">
+        <div class="skill-item"><div class="skill-icon">🐍</div><div class="skill-name">Python / Flask</div><ul class="skill-list"><li>Backend Flask complet</li><li>Flask-SocketIO (temps réel)</li><li>Jinja2 (templates)</li><li>Auth bcrypt + sessions</li></ul></div>
+        <div class="skill-item"><div class="skill-icon">🐘</div><div class="skill-name">PHP / CodeIgniter 4</div><ul class="skill-list"><li>Architecture MVC</li><li>Filtres (middleware)</li><li>Migrations & seeders</li><li>Gestion des sessions</li></ul></div>
+        <div class="skill-item"><div class="skill-icon">🗄️</div><div class="skill-name">Bases de données</div><ul class="skill-list"><li>MySQL / MariaDB</li><li>MongoDB (PyMongo)</li><li>Schémas relationnels</li><li>Requêtes paramétrées</li></ul></div>
+        <div class="skill-item"><div class="skill-icon">🌐</div><div class="skill-name">Front-end</div><ul class="skill-list"><li>HTML sémantique</li><li>CSS / Responsive</li><li>JavaScript vanilla</li><li>Bootstrap 5</li></ul></div>
+        <div class="skill-item"><div class="skill-icon">🔐</div><div class="skill-name">Sécurité</div><ul class="skill-list"><li>Hash bcrypt</li><li>Protection CSRF</li><li>Anti-brute force</li><li>Headers HTTP sécurité</li></ul></div>
+        <div class="skill-item"><div class="skill-icon">⚡</div><div class="skill-name">Outils & méthodes</div><ul class="skill-list"><li>WebSockets / SocketIO</li><li>Git / GitHub</li><li>Figma (UX/UI)</li><li>Power Automate</li></ul></div>
       </div>
     </div>
   </section>
-  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>© 2026 Zinedine AMOR</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('stages')">Stages</a></div></div></footer>
 </div>
 
 
-<!-- ═══════════════════════════════════════════
-     PAGE : COMPÉTENCES
-═══════════════════════════════════════════ -->
-<div class="page" id="page-skills">
-  <section class="proj-hero wrap">
-    <span class="label">Compétences</span>
-    <h1>Technologies <em>& savoir-faire</em></h1>
-    <p class="muted mt-16" style="max-width:520px;">Ce que j'ai réellement manipulé. Pas de barres de progression — juste une liste honnête avec le contexte d'utilisation.</p>
-  </section>
-  <section class="sec wrap">
-    <div class="sec-head reveal"><span class="label">Back-end</span><h2>Côté serveur</h2></div>
-    <div class="grid-3 reveal">
-      <div class="skill-group"><div class="skill-icon">🐘</div><div class="skill-title">PHP</div><ul class="skill-list"><li>Pages dynamiques</li><li>Formulaires & sessions</li><li>Authentification</li><li>Connexion BDD</li></ul></div>
-      <div class="skill-group"><div class="skill-icon">🔥</div><div class="skill-title">CodeIgniter</div><ul class="skill-list"><li>Architecture MVC</li><li>Routing & contrôleurs</li><li>Modèles et vues</li><li>Gestion des sessions</li></ul></div>
-      <div class="skill-group"><div class="skill-icon">🐍</div><div class="skill-title">Python</div><ul class="skill-list"><li>Scripts & automatisation</li><li>Connexion MongoDB</li><li>Opérations CRUD</li><li>Logique applicative</li></ul></div>
-    </div>
-    <hr>
-    <div class="sec-head reveal"><span class="label">Bases de données</span><h2>SQL et NoSQL</h2></div>
-    <div class="grid-3 reveal">
-      <div class="skill-group"><div class="skill-icon">🗂️</div><div class="skill-title">MySQL / PostgreSQL</div><ul class="skill-list"><li>Schémas relationnels</li><li>SELECT, INSERT, UPDATE…</li><li>Jointures & relations</li><li>Contraintes d'intégrité</li></ul></div>
-      <div class="skill-group"><div class="skill-icon">🍃</div><div class="skill-title">MongoDB</div><ul class="skill-list"><li>Collections & documents</li><li>CRUD via pymongo</li><li>Requêtes par filtres</li><li>Schéma flexible</li></ul></div>
-      <div class="skill-group"><div class="skill-icon">🔄</div><div class="skill-title">SQL vs NoSQL</div><ul class="skill-list"><li>Cas d'usage différents</li><li>Données structurées vs flexibles</li><li>Choix d'architecture</li><li>Comparaison pratique</li></ul></div>
-    </div>
-    <hr>
-    <div class="sec-head reveal"><span class="label">Front-end</span><h2>Interfaces</h2></div>
-    <div class="grid-3 reveal">
-      <div class="skill-group"><div class="skill-icon">🌐</div><div class="skill-title">HTML sémantique</div><ul class="skill-list"><li>Structure accessible</li><li>Balises sémantiques</li><li>Formulaires</li></ul></div>
-      <div class="skill-group"><div class="skill-icon">🎨</div><div class="skill-title">CSS</div><ul class="skill-list"><li>Responsive design</li><li>Flexbox & Grid</li><li>Variables CSS</li></ul></div>
-      <div class="skill-group"><div class="skill-icon">⚡</div><div class="skill-title">JavaScript</div><ul class="skill-list"><li>Manipulation DOM</li><li>Fetch API / JSON</li><li>Événements</li></ul></div>
-    </div>
-  </section>
-  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
-</div>
-
-
-<!-- ═══════════════════════════════════════════
-     PAGE : PROJETS
-═══════════════════════════════════════════ -->
+<!-- ═══════════ PROJETS ═══════════ -->
 <div class="page" id="page-projects">
   <section class="proj-hero wrap">
     <span class="label">Réalisations</span>
     <h1>Mes <em>projets</em></h1>
-    <p class="muted mt-16" style="max-width:520px;">Deux projets principaux BTS et une expérience de stage. Chaque projet a une fiche détaillée.</p>
+    <p class="muted mt-16" style="max-width:520px;">Deux projets pour l'E6, plus le projet d'équipe de formation.</p>
   </section>
   <section class="sec wrap">
-    <div class="sec-head reveal"><span class="label">Projets BTS — Principaux</span><h2>Projets techniques</h2></div>
-    <div class="grid-3">
-      <article class="card reveal">
-        <div class="card-type">Projet d'équipe · PHP / CodeIgniter</div>
-        <h3 class="card-title">Gestion de colloques</h3>
-        <p class="card-desc">Application MVC complète avec authentification, inscription de participants, création d'événements et gestion en base relationnelle.</p>
-        <div class="tags"><span class="tag tag-a">PHP</span><span class="tag tag-a">CodeIgniter</span><span class="tag">MySQL</span><span class="tag">MVC</span></div>
-        <button class="btn btn-p btn-sm" onclick="goto('proj-equipe')">Fiche détaillée →</button>
-      </article>
-      <article class="card reveal">
-        <div class="card-type">Projet individuel · Python / MongoDB</div>
-        <h3 class="card-title">Gestionnaire d'événements NoSQL</h3>
-        <p class="card-desc">Application backend autonome en Python connectée à MongoDB. Démontre la différence SQL/NoSQL et ma capacité à travailler seul.</p>
-        <div class="tags"><span class="tag tag-a">Python</span><span class="tag tag-a">MongoDB</span><span class="tag">NoSQL</span><span class="tag">pymongo</span></div>
-        <button class="btn btn-p btn-sm" onclick="goto('proj-solo')">Fiche détaillée →</button>
-      </article>
+    <div class="sec-head reveal"><span class="label">Épreuve E6 — Dossier officiel</span><h2>Situations professionnelles</h2></div>
+    <div class="grid-bordered reveal">
+      <div class="card"><div class="card-type">Situation 1 · Individuel</div><h3 class="card-title">CVVEN Wave</h3><p class="card-desc">Playlist collaborative temps réel. Flask, MongoDB, WebSockets. 100% seul.</p><div class="tags"><span class="tag tag-y">Python</span><span class="tag tag-y">Flask</span><span class="tag tag-y">MongoDB</span><span class="tag">WebSockets</span></div><button class="btn btn-y btn-sm" onclick="goto('proj-wave')">Fiche E6 →</button></div>
+      <div class="card"><div class="card-type">Situation 2 · Groupe</div><h3 class="card-title">Réservation d'hôtel</h3><p class="card-desc">Application hôtelière CodeIgniter 4. Ma part : authentification + sessions + filtres.</p><div class="tags"><span class="tag tag-y">PHP</span><span class="tag tag-y">CodeIgniter 4</span><span class="tag">MySQL</span><span class="tag">MVC</span></div><button class="btn btn-y btn-sm" onclick="goto('proj-hotel')">Fiche E6 →</button></div>
     </div>
-    <hr>
-    <div class="sec-head reveal"><span class="label">Stage</span><h2>EquiProgress / Horse Planner</h2></div>
-    <div class="grid-3">
-      <article class="card reveal">
-        <div class="card-type">Stage · Analyse et conception</div>
-        <h3 class="card-title">Analyse fonctionnelle & IA</h3>
-        <p class="card-desc">Analyse du besoin, réflexion UX/UI et étude d'un agent IA dans une application de gestion équestre.</p>
-        <div class="tags"><span class="tag">UX/UI</span><span class="tag">Analyse</span><span class="tag">Agent IA</span></div>
-        <button class="btn btn-o btn-sm" onclick="goto('proj-stage')">Voir l'expérience →</button>
-      </article>
+    <div class="sep"></div>
+    <div class="sec-head reveal"><span class="label">Projet de formation</span><h2>Autre réalisation BTS</h2></div>
+    <div class="grid-bordered reveal">
+      <div class="card"><div class="card-type">Collectif · CodeIgniter</div><h3 class="card-title">Gestion de colloques — CVVEN</h3><p class="card-desc">Application MVC en équipe. Inscription de participants, gestion d'événements, authentification par session.</p><div class="tags"><span class="tag">PHP</span><span class="tag">CodeIgniter</span><span class="tag">MySQL</span><span class="tag">MVC</span></div><button class="btn btn-o btn-sm" onclick="goto('proj-colloques')">Voir →</button></div>
     </div>
   </section>
-  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('watch')">Veille</a><a onclick="goto('contact')">Contact</a></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>© 2026 Zinedine AMOR</span><div class="footer-links"><a onclick="goto('stages')">Stages</a><a onclick="goto('e5e6')">E5/E6</a></div></div></footer>
 </div>
 
 
-<!-- ═══════════════════════════════════════════
-     PAGE : PROJET ÉQUIPE
-═══════════════════════════════════════════ -->
-<div class="page" id="page-proj-equipe">
+<!-- ═══════════ CVVEN WAVE ═══════════ -->
+<div class="page" id="page-proj-wave">
   <section class="proj-hero wrap">
-    <div class="back-link" onclick="goto('projects')">← Retour aux projets</div>
-    <span class="label">Projet d'équipe · BTS SIO SLAM</span>
-    <h1>Gestion de colloques<br><em>Application MVC</em></h1>
-    <p class="muted mt-16" style="max-width:560px;">Application web complète développée en équipe, permettant la gestion d'événements, l'inscription de participants et l'administration des données.</p>
+    <div class="back" onclick="goto('projects')">← Retour aux projets</div>
+    <span class="label">Situation 1 · E6 SLAM · Projet individuel</span>
+    <h1>CVVEN Wave<br><em>Playlist collaborative</em></h1>
+    <p class="muted mt-16" style="max-width:580px;">Application web de lecture musicale synchronisée en temps réel — salons d'écoute, playlists collaboratives, comptes utilisateurs. Développée <strong>seul de A à Z</strong> en Python Flask.</p>
     <div class="proj-meta">
-      <div class="meta-item"><span class="meta-label">Type</span><span class="meta-val">Projet d'équipe</span></div>
-      <div class="meta-item"><span class="meta-label">Framework</span><span class="meta-val">CodeIgniter (PHP)</span></div>
-      <div class="meta-item"><span class="meta-label">Base de données</span><span class="meta-val">MySQL</span></div>
-      <div class="meta-item"><span class="meta-label">Architecture</span><span class="meta-val">MVC</span></div>
+      <div class="meta-item"><span class="meta-k">Type</span><span class="meta-v">Projet individuel (100% seul)</span></div>
+      <div class="meta-item"><span class="meta-k">Backend</span><span class="meta-v">Python 3 + Flask</span></div>
+      <div class="meta-item"><span class="meta-k">Temps réel</span><span class="meta-v">Flask-SocketIO</span></div>
+      <div class="meta-item"><span class="meta-k">BDD</span><span class="meta-v">MongoDB + PyMongo</span></div>
+      <div class="meta-item"><span class="meta-k">Frontend</span><span class="meta-v">HTML / CSS / JS / Jinja2</span></div>
     </div>
   </section>
-  <section class="sec wrap">
-    <div class="cb">
-      <div class="reveal">
-        <span class="label">Contexte</span>
-        <h2>Présentation</h2>
-        <p class="muted mt-16">Application développée en équipe dans un contexte CVVEN (Colloques, Visites, Ventes, Événements, Networking). L'objectif était une vraie application opérationnelle : inscription de participants, création d'événements, gestion en base.</p>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Fonctionnalités</span>
-        <h2>Ce que l'application fait</h2>
-        <ul class="mt-16">
-          <li>Connexion sécurisée par session</li>
-          <li>Inscription de nouveaux clients / participants</li>
-          <li>Création et gestion d'événements</li>
-          <li>Formulaire d'inscription à un ou plusieurs événements</li>
-          <li>Stockage structuré en base relationnelle</li>
-          <li>Restitution et affichage des données</li>
-          <li>Back-office pour la consultation des inscriptions</li>
-        </ul>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Architecture</span>
-        <h2>Organisation MVC</h2>
-        <div class="arch">
-          <span class="hl">Modèle (Model)</span><br>
-          └── Connexion à MySQL<br>
-          └── Requêtes SQL (INSERT, SELECT, UPDATE)<br>
-          └── Retour des données au contrôleur<br><br>
-          <span class="hl">Contrôleur (Controller)</span><br>
-          └── Réception des requêtes HTTP<br>
-          └── Appel des méthodes du modèle<br>
-          └── Logique applicative et redirections<br><br>
-          <span class="hl">Vue (View)</span><br>
-          └── Affichage HTML dynamique<br>
-          └── Formulaires et interfaces utilisateur
-        </div>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Base de données</span>
-        <h2>Modèle relationnel</h2>
-        <div class="arch">
-          <span class="hl">Table : utilisateurs</span><br>
-          ├── id_utilisateur (PK)<br>
-          ├── nom, prénom, email<br>
-          ├── mot_de_passe (hashé)<br>
-          └── rôle (admin / participant)<br><br>
-          <span class="hl">Table : événements</span><br>
-          ├── id_evenement (PK)<br>
-          ├── titre, description, date, lieu<br><br>
-          <span class="hl">Table : inscriptions</span><br>
-          ├── id_inscription (PK)<br>
-          ├── id_utilisateur (FK) → utilisateurs<br>
-          └── id_evenement (FK) → événements
-        </div>
-      </div>
-      <hr>
-      <div class="reveal">
-        <div class="info-box"><p><strong>Ma contribution personnelle</strong> — Point clé pour le jury BTS.</p></div>
-        <span class="label">Rôle personnel</span>
-        <h2>Ce que j'ai développé</h2>
-        <ul class="mt-16">
-          <li>Développement du module d'authentification (connexion / déconnexion / gestion de session)</li>
-          <li>Mise en place des modèles et des requêtes SQL (INSERT participants, SELECT événements)</li>
-          <li>Intégration des vues : formulaire d'inscription et affichage de la liste des événements</li>
-          <li>Tests fonctionnels et vérification de cohérence des données entre les tables</li>
-          <li>Participation à la conception du schéma de base de données (tables utilisateurs et inscriptions)</li>
-        </ul>
-        <div class="info-box" style="margin-top:18px;">
-          <p>Ce projet a été réalisé en équipe. Ma contribution principale porte sur l'authentification, les vues et les requêtes SQL liées aux inscriptions. J'ai également participé à la phase de conception et aux tests de l'application.</p>
-        </div>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Bilan</span>
-        <h2>Difficultés & apprentissages</h2>
-        <div class="compare mt-24">
-          <div class="compare-box">
-            <div class="compare-title muted">Difficultés rencontrées</div>
-            <ul><li>Maîtriser la logique MVC de CodeIgniter</li><li>Coordonner les développements en équipe</li><li>Gérer sessions et sécurité</li><li>Concevoir un schéma BDD cohérent</li></ul>
-          </div>
-          <div class="compare-box green">
-            <div class="compare-title text-accent">Ce que j'ai appris</div>
-            <ul><li>Séparer logique métier et affichage</li><li>Travailler sur une base partagée</li><li>Structurer avant de coder</li><li>Expliquer ma contribution clairement</li></ul>
-          </div>
-        </div>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Démonstration</span>
-        <h2>Captures d'écran</h2>
-        <div class="screenshots">
-          <div class="shot-ph">→ Page de connexion</div>
-          <div class="shot-ph">→ Menu principal</div>
-          <div class="shot-ph">→ Formulaire d'inscription</div>
-          <div class="shot-ph">→ Liste des événements</div>
-        </div>
-      </div>
-      <hr>
-      <div class="reveal flex gap-8 fw">
-        <button class="btn btn-o" onclick="goto('projects')">← Retour aux projets</button>
-        <button class="btn btn-p" onclick="goto('proj-solo')">Voir le projet individuel →</button>
+  <section class="sec wrap"><div class="cb">
+    <div class="reveal">
+      <span class="label">Contexte</span><h2>Présentation</h2>
+      <p class="muted mt-16">CVVEN Wave est une application web collaborative permettant à plusieurs utilisateurs d'écouter de la musique ensemble en temps réel. Les vidéos YouTube se synchronisent instantanément entre tous les membres d'un salon — quand l'un met pause, tout le monde s'arrête.</p>
+      <p class="muted">Développé dans le cadre du BTS SIO SLAM pour l'association CVVEN. Conçu et réalisé entièrement seul, de l'architecture backend aux interfaces utilisateur.</p>
+      <div class="info-box"><p>Ce projet est ma <strong>situation professionnelle n°1</strong> pour l'E6. Il démontre ma capacité à concevoir une architecture backend complète, intégrer une technologie temps réel (WebSockets) et gérer une base de données NoSQL.</p></div>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Fonctionnalités</span><h2>Ce que l'application fait</h2>
+      <ul>
+        <li><strong>Salons d'écoute</strong> — Crée ou rejoins un salon, la vidéo YouTube se synchronise instantanément entre tous les membres</li>
+        <li><strong>Playlists collaboratives</strong> — Crée des playlists publiques ou privées, invite via lien ou mot de passe</li>
+        <li><strong>Temps réel</strong> — Ajouts, suppressions et lecture synchronisés via WebSockets (Flask-SocketIO)</li>
+        <li><strong>Comptes utilisateurs</strong> — Inscription, connexion, profil, amis, artistes favoris</li>
+        <li><strong>Sécurité</strong> — Hash bcrypt, protection anti-brute force, headers HTTP de sécurité</li>
+      </ul>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Architecture</span><h2>Stack et organisation</h2>
+      <div class="arch mt-16">
+        <span class="hl">Backend — Python 3 + Flask</span><br>
+        ├── Routes HTTP (pages, API)<br>
+        ├── Flask-SocketIO (événements temps réel)<br>
+        ├── Jinja2 (templates HTML)<br>
+        └── Auth bcrypt + sessions Flask<br><br>
+        <span class="hl">Base de données — MongoDB + PyMongo</span><br>
+        ├── Collection <span class="st">users</span> — profils, amis, artistes<br>
+        ├── Collection <span class="st">salons</span> — membres, état lecture, queue<br>
+        └── Collection <span class="st">playlists</span> — titres, collaborateurs, accès<br><br>
+        <span class="hl">Frontend — HTML / CSS / JavaScript vanilla</span><br>
+        ├── Interface responsive<br>
+        ├── Client Socket.IO (sync temps réel)<br>
+        └── YouTube IFrame API
       </div>
     </div>
-  </section>
-  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Choix technique clé</span><h2>Pourquoi MongoDB ?</h2>
+      <p class="muted mt-16">Les données d'un salon d'écoute sont très dynamiques et de structure variable selon l'état. MongoDB permet de stocker des documents flexibles sans migration de schéma à chaque évolution.</p>
+      <div class="compare">
+        <div class="compare-box"><div class="compare-title">SQL — moins adapté ici</div><ul><li>Schéma fixe difficile à faire évoluer</li><li>Jointures complexes pour les membres d'un salon</li><li>Moins adapté aux données temps réel</li></ul></div>
+        <div class="compare-box accent"><div class="compare-title y">MongoDB — choix retenu</div><ul><li>Document flexible par salon (membres, queue, état)</li><li>Pas de migration à chaque ajout de champ</li><li>Lecture/écriture rapide pour les événements SocketIO</li></ul></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Sécurité</span><h2>Mécanismes de protection</h2>
+      <ul>
+        <li>Hash bcrypt — mots de passe jamais stockés en clair</li>
+        <li>Protection anti-brute force sur le formulaire de connexion</li>
+        <li>Headers HTTP de sécurité (CSP, X-Frame-Options…)</li>
+        <li>Salons privés protégés par mot de passe hashé</li>
+        <li>Sessions Flask sécurisées avec clé secrète</li>
+      </ul>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Bilan</span><h2>Difficultés & apprentissages</h2>
+      <div class="compare">
+        <div class="compare-box"><div class="compare-title">Difficultés</div><ul><li>Synchronisation précise entre clients (latence réseau)</li><li>Gestion des événements SocketIO sans conflits</li><li>Intégration de l'API YouTube IFrame</li></ul></div>
+        <div class="compare-box accent"><div class="compare-title y">Apprentissages</div><ul><li>Architecture événementielle et WebSockets</li><li>Conception d'une app temps réel multi-utilisateurs</li><li>Structurer une base MongoDB pour données dynamiques</li></ul></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal flex gap-8 fw">
+      <button class="btn btn-o" onclick="goto('projects')">← Retour aux projets</button>
+      <button class="btn btn-y" onclick="goto('proj-hotel')">Voir le projet hôtel →</button>
+    </div>
+  </div></section>
+  <footer class="footer"><div class="footer-inner"><span>© 2026 Zinedine AMOR</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('e5e6')">E5/E6</a></div></div></footer>
 </div>
 
 
-<!-- ═══════════════════════════════════════════
-     PAGE : PROJET SOLO
-═══════════════════════════════════════════ -->
-<div class="page" id="page-proj-solo">
+<!-- ═══════════ HOTEL ═══════════ -->
+<div class="page" id="page-proj-hotel">
   <section class="proj-hero wrap">
-    <div class="back-link" onclick="goto('projects')">← Retour aux projets</div>
-    <span class="label">Projet individuel · BTS SIO SLAM</span>
-    <h1>Gestionnaire d'événements<br><em>Python & MongoDB</em></h1>
-    <p class="muted mt-16" style="max-width:560px;">Application backend développée seul. Gestion de réunions, concerts et sorties stockés dans une base NoSQL MongoDB via Python et pymongo.</p>
+    <div class="back" onclick="goto('projects')">← Retour aux projets</div>
+    <span class="label">Situation 2 · E6 SLAM · Projet de groupe</span>
+    <h1>Réservation<br><em>d'hôtel</em></h1>
+    <p class="muted mt-16" style="max-width:580px;">Application hôtelière complète en CodeIgniter 4. <strong>Ma contribution : module d'authentification complet</strong> (login/logout, hash mots de passe, sessions, filtres AuthFilter & AdminFilter).</p>
     <div class="proj-meta">
-      <div class="meta-item"><span class="meta-label">Type</span><span class="meta-val">Projet individuel</span></div>
-      <div class="meta-item"><span class="meta-label">Langage</span><span class="meta-val">Python 3</span></div>
-      <div class="meta-item"><span class="meta-label">Base de données</span><span class="meta-val">MongoDB (NoSQL)</span></div>
-      <div class="meta-item"><span class="meta-label">Librairie</span><span class="meta-val">pymongo</span></div>
+      <div class="meta-item"><span class="meta-k">Type</span><span class="meta-v">Projet de groupe</span></div>
+      <div class="meta-item"><span class="meta-k">Framework</span><span class="meta-v">CodeIgniter 4 (PHP)</span></div>
+      <div class="meta-item"><span class="meta-k">BDD</span><span class="meta-v">MySQL</span></div>
+      <div class="meta-item"><span class="meta-k">Architecture</span><span class="meta-v">MVC</span></div>
+      <div class="meta-item"><span class="meta-k">Ma partie</span><span class="meta-v text-yellow">Auth + Sessions + Filtres</span></div>
     </div>
   </section>
-  <section class="sec wrap">
-    <div class="cb">
-      <div class="reveal">
-        <span class="label">Contexte</span>
-        <h2>Présentation</h2>
-        <p class="muted mt-16">Projet individuel dans un contexte CVVEN. L'objectif : créer une application backend en Python pour gérer différents types d'événements (réunions, concerts, sorties) stockés dans MongoDB.</p>
-        <div class="info-box">
-          <p>Ce projet démontre mon autonomie, ma capacité à apprendre un nouvel outil et ma compréhension des différences SQL / NoSQL.</p>
-        </div>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Point technique clé</span>
-        <h2>Pourquoi MongoDB plutôt que SQL ?</h2>
-        <p class="muted mt-16">Les événements ont des attributs différents selon leur type. Un concert n'a pas les mêmes champs qu'une réunion. MongoDB permet à chaque document d'avoir sa propre structure.</p>
-        <div class="compare mt-24">
-          <div class="compare-box">
-            <div class="compare-title muted">SQL — Schéma fixe</div>
-            <div class="code-block" style="font-size:0.75rem;padding:12px;">
-              <span class="cm">-- Colonnes NULL si non applicable</span><br>
-              <span class="kw">CREATE TABLE</span> events (<br>
-              &nbsp;id INT,<br>
-              &nbsp;titre VARCHAR,<br>
-              &nbsp;artiste VARCHAR, <span class="cm">-- NULL si réunion</span><br>
-              &nbsp;salle VARCHAR <span class="cm">-- NULL si réunion</span><br>
-              );
-            </div>
-          </div>
-          <div class="compare-box green">
-            <div class="compare-title text-accent">MongoDB — Documents flexibles</div>
-            <div class="code-block" style="font-size:0.75rem;padding:12px;">
-              <span class="cm">// Chaque doc a ses propres champs</span><br>
-              {<br>
-              &nbsp;<span class="st">"type"</span>: <span class="st">"concert"</span>,<br>
-              &nbsp;<span class="st">"artiste"</span>: <span class="st">"..."</span>,<br>
-              &nbsp;<span class="st">"salle"</span>: <span class="st">"..."</span><br>
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Fonctionnalités</span>
-        <h2>Ce que l'application permet</h2>
-        <ul class="mt-16">
-          <li>Connexion à une base MongoDB locale</li>
-          <li>Insertion de nouveaux événements</li>
-          <li>Lecture et affichage par type</li>
-          <li>Modification et suppression (CRUD complet)</li>
-          <li>Filtrage par type d'événement</li>
-        </ul>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Exemple de code</span>
-        <h2>Opérations avec pymongo</h2>
-        <div class="code-block mt-16">
-          <span class="kw">from</span> pymongo <span class="kw">import</span> MongoClient<br><br>
-          <span class="cm"># Connexion</span><br>
-          client = MongoClient(<span class="st">"mongodb://localhost:27017/"</span>)<br>
-          db = client[<span class="st">"cvven_db"</span>]<br>
-          col = db[<span class="st">"evenements"</span>]<br><br>
-          <span class="cm"># Insérer un événement</span><br>
-          col.insert_one({<br>
-          &nbsp;&nbsp;<span class="st">"type"</span>: <span class="st">"concert"</span>,<br>
-          &nbsp;&nbsp;<span class="st">"titre"</span>: <span class="st">"Festival Jazz"</span>,<br>
-          &nbsp;&nbsp;<span class="st">"date"</span>: <span class="st">"2025-06-10"</span><br>
-          })<br><br>
-          <span class="cm"># Afficher tous les concerts</span><br>
-          <span class="kw">for</span> c <span class="kw">in</span> col.find({<span class="st">"type"</span>: <span class="st">"concert"</span>}):<br>
-          &nbsp;&nbsp;<span class="kw">print</span>(c[<span class="st">"titre"</span>])
-        </div>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Structure MongoDB</span>
-        <h2>Organisation des données</h2>
-        <div class="arch mt-16">
-          Base : <span class="hl">cvven_db</span> — Collection : <span class="hl">evenements</span><br><br>
-          Réunion : { "type": "reunion", "titre": "...", "date": "...", "participants": [...] }<br><br>
-          Concert : { "type": "concert", "titre": "...", "artiste": "...", "salle": "..." }<br><br>
-          Sortie : { "type": "sortie", "titre": "...", "lieu": "...", "tarif": 0.00 }
-        </div>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Bilan</span>
-        <h2>Difficultés & apprentissages</h2>
-        <div class="compare mt-24">
-          <div class="compare-box">
-            <div class="compare-title muted">Difficultés</div>
-            <ul><li>Prendre en main MongoDB sans expérience</li><li>Comprendre les ObjectId</li><li>Travailler seul sans filet</li></ul>
-          </div>
-          <div class="compare-box green">
-            <div class="compare-title text-accent">Apprentissages</div>
-            <ul><li>Logique documentaire NoSQL</li><li>Différence concrète SQL/NoSQL</li><li>Développer en autonomie</li></ul>
-          </div>
-        </div>
-      </div>
-      <hr>
-      <div class="reveal flex gap-8 fw">
-        <button class="btn btn-o" onclick="goto('projects')">← Retour aux projets</button>
-        <button class="btn btn-p" onclick="goto('proj-equipe')">Voir le projet équipe →</button>
+  <section class="sec wrap"><div class="cb">
+    <div class="reveal">
+      <div class="info-box"><p>⚠️ <strong>Point jury E6</strong> — Projet de groupe. Ma contribution : le <strong>module d'authentification</strong> complet : AuthController, AuthFilter, AdminFilter, hash bcrypt, sessions CodeIgniter, vues login/register.</p></div>
+    </div>
+    <div class="reveal">
+      <span class="label">Ma contribution — Auth & Sessions</span><h2>Ce que j'ai développé</h2>
+      <ul>
+        <li><strong>AuthController.php</strong> — Contrôleur login, register, logout</li>
+        <li><strong>AuthFilter.php</strong> — Middleware : redirige vers /login si non connecté</li>
+        <li><strong>AdminFilter.php</strong> — Vérification du rôle admin sur les routes /admin/*</li>
+        <li>Hash avec <span class="ic">password_hash()</span> à l'inscription, vérif avec <span class="ic">password_verify()</span></li>
+        <li>Session CodeIgniter : stockage rôle, id user, messages flash</li>
+        <li>Vues <strong>login.php</strong> et <strong>register.php</strong> — formulaires avec validation</li>
+      </ul>
+      <div class="code mt-16">
+        <span class="cm">// AuthFilter.php — protège toutes les routes nécessitant une connexion</span><br>
+        <span class="kw">public function</span> before(RequestInterface $request, $arguments = null)<br>
+        {<br>
+        &nbsp;&nbsp;<span class="kw">if</span> (!session()->get(<span class="st">'isLoggedIn'</span>)) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> redirect()->to(<span class="st">'/login'</span>);<br>
+        &nbsp;&nbsp;}<br>
+        }
       </div>
     </div>
-  </section>
-  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Architecture globale</span><h2>Structure MVC CodeIgniter 4</h2>
+      <div class="arch mt-16">
+        <span class="hl">Modèles (4)</span> — UserModel · ClientModel · ChambreModel · ReservationModel<br><br>
+        <span class="hl">Contrôleurs (6)</span><br>
+        ├── <span class="st">AuthController.php</span> ← <span class="hl">MA PARTIE</span><br>
+        ├── ChambreController · ReservationController · ClientController · AdminController · TestController<br><br>
+        <span class="hl">Filtres (2)</span><br>
+        ├── <span class="st">AuthFilter.php</span> ← <span class="hl">MA PARTIE</span><br>
+        └── <span class="st">AdminFilter.php</span> ← <span class="hl">MA PARTIE</span><br><br>
+        <span class="hl">Migrations (4)</span> — Users · Clients · Chambres · Réservations<br>
+        <span class="hl">Vues (16)</span> — auth/login · auth/register · chambres/* · reservations/* · admin/*
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Base de données</span><h2>Schéma relationnel</h2>
+      <div class="arch mt-16">
+        <span class="hl">USERS</span> — id_user · email (UNIQUE) · mot_de_passe (hash) · role (admin/client)<br>
+        <span class="hl">CLIENTS</span> — id_client · id_user (FK) · nom · prenom · telephone<br>
+        <span class="hl">CHAMBRES</span> — id_chambre · nom · capacite · description · prix_par_nuit<br>
+        <span class="hl">RESERVATIONS</span> — id · id_client (FK) · id_chambre (FK) · date_debut · date_fin · statut · nb_personnes<br><br>
+        Flux statut : <span class="st">en_attente</span> → <span class="hl">confirmee</span> / annulee
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Bilan</span><h2>Difficultés & apprentissages</h2>
+      <div class="compare">
+        <div class="compare-box"><div class="compare-title">Difficultés</div><ul><li>Système de filtres CI4 (différent de CI3)</li><li>Gérer les sessions entre plusieurs contrôleurs</li><li>Coordonner ma partie avec le reste de l'équipe</li></ul></div>
+        <div class="compare-box accent"><div class="compare-title y">Apprentissages</div><ul><li>Middleware en architecture MVC PHP</li><li>Sécurité des sessions web</li><li>Travail en équipe sur base de code partagée</li></ul></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal flex gap-8 fw">
+      <button class="btn btn-o" onclick="goto('projects')">← Retour</button>
+      <button class="btn btn-y" onclick="goto('proj-wave')">Voir CVVEN Wave →</button>
+    </div>
+  </div></section>
+  <footer class="footer"><div class="footer-inner"><span>© 2026 Zinedine AMOR</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('e5e6')">E5/E6</a></div></div></footer>
 </div>
 
 
-<!-- ═══════════════════════════════════════════
-     PAGE : STAGE
-═══════════════════════════════════════════ -->
-<div class="page" id="page-proj-stage">
+<!-- ═══════════ COLLOQUES ═══════════ -->
+<div class="page" id="page-proj-colloques">
   <section class="proj-hero wrap">
-    <div class="back-link" onclick="goto('projects')">← Retour aux projets</div>
-    <span class="label">Stage · Expérience complémentaire</span>
-    <h1>EquiProgress<br><em>Horse Planner</em></h1>
-    <p class="muted mt-16" style="max-width:560px;">Analyse fonctionnelle, réflexion UX/UI et étude d'un agent IA dans une application de gestion équestre.</p>
+    <div class="back" onclick="goto('projects')">← Retour</div>
+    <span class="label">Projet de formation · Équipe</span>
+    <h1>Gestion de<br><em>colloques</em></h1>
     <div class="proj-meta">
-      <div class="meta-item"><span class="meta-label">Type</span><span class="meta-val">Stage professionnel</span></div>
-      <div class="meta-item"><span class="meta-label">Domaine</span><span class="meta-val">Gestion équestre</span></div>
-      <div class="meta-item"><span class="meta-label">Compétences</span><span class="meta-val">Analyse, UX/UI, IA</span></div>
+      <div class="meta-item"><span class="meta-k">Type</span><span class="meta-v">Projet de groupe</span></div>
+      <div class="meta-item"><span class="meta-k">Framework</span><span class="meta-v">CodeIgniter (PHP)</span></div>
+      <div class="meta-item"><span class="meta-k">BDD</span><span class="meta-v">MySQL</span></div>
     </div>
   </section>
-  <section class="sec wrap">
-    <div class="cb">
-      <div class="reveal">
-        <span class="label">Contexte</span>
-        <h2>Le projet de stage</h2>
-        <p class="muted mt-16">EquiProgress / Horse Planner est une application destinée à des professionnels du milieu équestre pour planifier, suivre et gérer les activités liées à leurs chevaux. J'ai travaillé sur l'analyse du besoin, la réflexion UX et l'étude d'un agent IA intégré.</p>
-        <div class="info-box">
-          <p>Ce projet est présenté comme expérience complémentaire. Il illustre ma capacité d'analyse et de réflexion fonctionnelle au-delà du code pur.</p>
-        </div>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Analyse du besoin</span>
-        <h2>Comprendre un besoin complexe</h2>
-        <ul class="mt-16">
-          <li>Analyse des besoins utilisateurs</li>
-          <li>Identification des fonctionnalités prioritaires</li>
-          <li>Réflexion sur l'organisation des données</li>
-          <li>Contraintes métier du domaine équestre</li>
-        </ul>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Agent IA</span>
-        <h2>Réflexion sur l'intégration IA</h2>
-        <p class="muted mt-16">Une partie de la réflexion portait sur un assistant IA capable d'aider à planifier, analyser les performances et suggérer des actions selon les données.</p>
-        <ul class="mt-16">
-          <li>Définir les cas d'usage d'un agent dans ce contexte</li>
-          <li>Identifier les données nécessaires pour les suggestions</li>
-          <li>Limites et risques d'une IA dans ce domaine</li>
-          <li>Différence entre automatisation et assistance</li>
-        </ul>
-      </div>
-      <hr>
-      <div class="reveal flex gap-8 fw">
-        <button class="btn btn-o" onclick="goto('projects')">← Retour aux projets</button>
-      </div>
-    </div>
-  </section>
-  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a></div></footer>
+  <section class="sec wrap"><div class="cb">
+    <div class="reveal"><span class="label">Contexte</span><h2>Application CVVEN</h2><p class="muted mt-16">Application MVC développée en équipe. Contexte CVVEN (Colloques, Visites, Ventes, Événements, Networking). Inscription de participants à des événements, stockage relationnel, back-office.</p></div>
+    <div class="sep"></div>
+    <div class="reveal"><span class="label">Mon rôle</span><h2>Ma contribution</h2><ul><li>Module d'authentification (connexion / déconnexion / session PHP)</li><li>Modèles et requêtes SQL (INSERT participants, SELECT événements)</li><li>Vues : formulaire d'inscription et liste des événements</li><li>Tests fonctionnels et cohérence des données entre tables</li><li>Conception du schéma BDD (tables utilisateurs et inscriptions)</li></ul></div>
+    <div class="sep"></div>
+    <div class="reveal flex gap-8 fw"><button class="btn btn-o" onclick="goto('projects')">← Retour aux projets</button></div>
+  </div></section>
+  <footer class="footer"><div class="footer-inner"><span>© 2026 Zinedine AMOR</span><div class="footer-links"><a onclick="goto('projects')">Projets</a></div></div></footer>
 </div>
 
 
-<!-- ═══════════════════════════════════════════
-     PAGE : VEILLE
-═══════════════════════════════════════════ -->
+<!-- ═══════════ STAGES ═══════════ -->
+<div class="page" id="page-stages">
+  <section class="proj-hero wrap">
+    <span class="label">Expériences professionnelles</span>
+    <h1>Mes <em>stages</em></h1>
+    <p class="muted mt-16" style="max-width:520px;">Deux stages en entreprise — cybersécurité en 1ère année, analyse et IA en 2ème année.</p>
+  </section>
+  <section class="sec wrap">
+    <div class="reveal">
+      <div class="stage-card">
+        <div class="stage-num">02</div>
+        <span class="label">Stage 2ème année · Jan. – Mars 2026 · 7 semaines</span>
+        <h2 class="mt-12">Cavalons — EquiProgress / Horse Planner</h2>
+        <p class="muted mt-16" style="font-size:0.88rem">Maître de stage : Camille Despesse. Analyse fonctionnelle d'un cahier des charges dense, maquettage UX/UI sur Figma, étude d'intégration d'un agent IA (RAG, comparatif LLM) pour une application mobile équestre.</p>
+        <div class="tags mt-20"><span class="tag tag-y">Figma</span><span class="tag tag-y">UX/UI</span><span class="tag tag-y">Analyse fonctionnelle</span><span class="tag">Agent IA</span><span class="tag">RAG</span><span class="tag">LLM</span><span class="tag">Notion</span></div>
+        <button class="btn btn-y btn-sm mt-20" onclick="goto('stage-cavalons')">Fiche complète →</button>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <div class="stage-card">
+        <div class="stage-num">01</div>
+        <span class="label">Stage 1ère année · Juin 2025 · 3 semaines</span>
+        <h2 class="mt-12">Allianz Partners — Cybersécurité & Data</h2>
+        <p class="muted mt-16" style="font-size:0.88rem">Tutrice : RSSI. Automatisation de workflows email (Microsoft Power Automate), participation à une campagne de sensibilisation au phishing (Phishme), découverte des métiers de la sécurité dans un environnement international anglophone.</p>
+        <div class="tags mt-20"><span class="tag tag-y">Power Automate</span><span class="tag tag-y">Cybersécurité</span><span class="tag">Phishme</span><span class="tag">Excel</span><span class="tag">SharePoint</span></div>
+        <button class="btn btn-o btn-sm mt-20" onclick="goto('stage-allianz')">Fiche complète →</button>
+      </div>
+    </div>
+  </section>
+  <footer class="footer"><div class="footer-inner"><span>© 2026 Zinedine AMOR</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('e5e6')">E5/E6</a></div></div></footer>
+</div>
+
+
+<!-- ═══════════ CAVALONS ═══════════ -->
+<div class="page" id="page-stage-cavalons">
+  <section class="proj-hero wrap">
+    <div class="back" onclick="goto('stages')">← Retour aux stages</div>
+    <span class="label">Stage 2ème année · 26 janvier – 20 mars 2026</span>
+    <h1>Cavalons<br><em>EquiProgress</em></h1>
+    <p class="muted mt-16" style="max-width:560px;">Maître de stage : Camille Despesse. Analyse fonctionnelle, maquettage UX/UI Figma, étude d'intégration d'un agent IA dans une application mobile équestre.</p>
+    <div class="proj-meta">
+      <div class="meta-item"><span class="meta-k">Entreprise</span><span class="meta-v">Cavalons</span></div>
+      <div class="meta-item"><span class="meta-k">Maître de stage</span><span class="meta-v">Camille Despesse</span></div>
+      <div class="meta-item"><span class="meta-k">Durée</span><span class="meta-v">7 semaines</span></div>
+      <div class="meta-item"><span class="meta-k">Outils</span><span class="meta-v">Figma · Notion</span></div>
+    </div>
+  </section>
+  <section class="sec wrap"><div class="cb">
+    <div class="reveal"><span class="label">L'entreprise</span><h2>Cavalons</h2><p class="muted mt-16">Plateforme numérique spécialisée dans le domaine équestre : mise en relation propriétaires / cavaliers pour la demi-pension, outils de contractualisation. Mon stage : projet <strong>EquiProgress / Horse Planner</strong>, application mobile avec à terme un agent IA nommé <strong>Jappeloup</strong>.</p></div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Mission 1</span><h2>Analyse du cahier des charges</h2>
+      <p class="muted mt-16">Cahier des charges très dense. J'ai découpé les fonctionnalités en grandes familles :</p>
+      <ul><li>Tableau de bord — synthèse, widgets, statistiques</li><li>Journal de bord — séances/soins, vue liste + calendrier</li><li>Objectifs — suivi court/long terme, barres de progression</li><li>Compétitions — gestion et suivi des résultats</li><li>Soins — santé et suivi vétérinaire</li><li>Boîte à outils — accès rapide aux fonctionnalités</li><li>Profil utilisateur — infos personnelles, chevaux</li></ul>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Mission 2</span><h2>Conception UX/UI — Figma</h2>
+      <p class="muted mt-16">Après recherche d'inspiration (Strava, Apple Fitness, Garmin Connect, Notion), direction visuelle : style iOS moderne, glassmorphism, cartes, coins arrondis.</p>
+      <div class="arch mt-12"><span class="hl">🟢 Vert</span> → Progression et performance<br><span class="hl">🔵 Bleu</span> → Soins et santé du cheval<br><span class="hl">🟠 Orange/Rouge</span> → Alertes, compétitions<br><span class="hl">⚪ Blanc</span> → Lisibilité globale</div>
+      <p class="muted" style="margin-top:12px">Écrans maquettés : tableau de bord en widgets, journal de bord avec différenciation visuelle par type d'événement, module objectifs, profil utilisateur.</p>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Mission 3</span><h2>Étude de l'agent IA — Jappeloup</h2>
+      <p class="muted mt-16">Étude de faisabilité d'un générateur de séances basé sur une architecture RAG :</p>
+      <div class="arch mt-12"><span class="hl">1.</span> Données utilisateur (niveau, objectifs, état du cheval, historique)<br><span class="hl">2.</span> Recherche vectorielle dans une base d'exercices<br><span class="hl">3.</span> Génération d'une séance structurée par un LLM</div>
+      <p class="muted" style="margin-top:12px">Comparatif frameworks : LangChain, LlamaIndex, n8n, Make, Botpress, Vertex AI. Comparatif modèles : GPT-4o, Gemini, Claude (Anthropic), Mistral — selon performances, coût, contexte, RGPD.</p>
+      <div class="info-box"><p>Estimation MVP : <strong>100 à 180 $/mois</strong> (backend + base vectorielle + API LLM).</p></div>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Bilan</span><h2>Compétences développées</h2>
+      <div class="compare">
+        <div class="compare-box"><div class="compare-title">Difficultés</div><ul><li>Cahier des charges très dense à appréhender</li><li>Premières maquettes trop chargées — plusieurs itérations</li><li>Notions IA nouvelles (RAG, bases vectorielles)</li><li>Forte autonomie quotidienne</li></ul></div>
+        <div class="compare-box accent"><div class="compare-title y">Apprentissages</div><ul><li>Analyse fonctionnelle rigoureuse d'un produit réel</li><li>Conception UX : clarté avant esthétique</li><li>Architectures LLM et enjeux de faisabilité</li><li>Gestion de projet autonome sur 7 semaines</li></ul></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal flex gap-8 fw">
+      <button class="btn btn-o" onclick="goto('stages')">← Retour aux stages</button>
+      <button class="btn btn-y" onclick="goto('stage-allianz')">Stage 1ère année →</button>
+    </div>
+  </div></section>
+  <footer class="footer"><div class="footer-inner"><span>© 2026 Zinedine AMOR</span><div class="footer-links"><a onclick="goto('stages')">Stages</a></div></div></footer>
+</div>
+
+
+<!-- ═══════════ ALLIANZ ═══════════ -->
+<div class="page" id="page-stage-allianz">
+  <section class="proj-hero wrap">
+    <div class="back" onclick="goto('stages')">← Retour aux stages</div>
+    <span class="label">Stage 1ère année · Juin 2025 · 3 semaines</span>
+    <h1>Allianz Partners<br><em>Cybersécurité</em></h1>
+    <p class="muted mt-16" style="max-width:560px;">Tutrice : RSSI. Power Automate, campagne phishing, découverte des métiers de la sécurité informatique dans un environnement international anglophone.</p>
+    <div class="proj-meta">
+      <div class="meta-item"><span class="meta-k">Entreprise</span><span class="meta-v">Allianz Partners</span></div>
+      <div class="meta-item"><span class="meta-k">Domaine</span><span class="meta-v">Cybersécurité / Data</span></div>
+      <div class="meta-item"><span class="meta-k">Tutrice</span><span class="meta-v">RSSI</span></div>
+      <div class="meta-item"><span class="meta-k">Durée</span><span class="meta-v">3 semaines</span></div>
+    </div>
+  </section>
+  <section class="sec wrap"><div class="cb">
+    <div class="reveal"><span class="label">L'entreprise</span><h2>Allianz Partners</h2><p class="muted mt-16">Filiale du groupe Allianz spécialisée dans l'assistance et l'assurance à l'international. L'équipe SSI travaille sur la sécurité des systèmes d'information, la conformité RGPD et la gestion des données. Environnement entièrement anglophone.</p></div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Mission 1</span><h2>Automatisation emails — Power Automate</h2>
+      <p class="muted mt-16">Flux massif de mails quotidiens contenant des deadlines — triage manuel impossible. Objectif : concevoir un flux Power Automate pour détecter le destinataire, trier la tâche dans SharePoint/Planner et ajouter la deadline dans l'agenda.</p>
+      <ul><li>Documenter le travail existant et les fichiers actuels</li><li>Analyser les besoins pour structurer les données par pays et client</li><li>Réorganiser les ressources documentaires</li><li>Concevoir le flux Power Automate</li></ul>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Mission 2</span><h2>Campagne phishing — Phishme</h2>
+      <div class="compare">
+        <div class="compare-box"><div class="compare-title">Excel — Liste destinataires</div><ul><li>Tableur de milliers de mails (anciennes campagnes)</li><li>Sélection : signaleurs + 2 500 non-signaleurs</li><li>Mélange aléatoire avec <span class="ic">=ALEA()</span> + tri croissant</li><li>Création du fichier recipients final</li></ul></div>
+        <div class="compare-box accent"><div class="compare-title y">Phishme — Campagne</div><ul><li>Création d'un groupe de destinataires</li><li>Sélection d'un template de scénario</li><li>Intégration du code HTML de sensibilisation</li></ul></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Découvertes</span><h2>Métiers et notions rencontrés</h2>
+      <div class="arch mt-12">
+        <span class="hl">RSSI</span> — Responsable Sécurité des Systèmes d'Information<br>
+        <span class="hl">DPO</span> — Délégué à la Protection des Données (RGPD)<br>
+        <span class="hl">ISO</span> — Information Security Officer<br>
+        <span class="hl">IAM</span> — Identity and Access Management<br>
+        <span class="hl">IT Risk Manager</span> — Gestion des risques informatiques<br>
+        <span class="hl">CSA CCM</span> — Cloud Controls Matrix<br>
+        <span class="hl">Security by Design</span> · <span class="hl">SSO</span> · <span class="hl">NAC</span> · <span class="hl">IaC</span> · <span class="hl">CI/CD</span>
+      </div>
+      <div class="info-box mt-12"><p>Assisté à un <strong>kick-off meeting de test d'intrusion</strong> mené entièrement en anglais. La cybersécurité est autant un enjeu humain et réglementaire que technique.</p></div>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal">
+      <span class="label">Bilan</span>
+      <div class="compare">
+        <div class="compare-box"><div class="compare-title">Compétences</div><ul><li>Automatisation de workflows (Power Automate)</li><li>Manipulation Excel à grande échelle</li><li>Compréhension d'une DSSI en entreprise internationale</li><li>Travail en anglais au quotidien</li></ul></div>
+        <div class="compare-box accent"><div class="compare-title y">Prises de conscience</div><ul><li>Cybersécurité = technique + réglementaire + humain</li><li>L'anglais est indispensable dans ce domaine</li><li>Communication inter-services = clé du travail en SSI</li></ul></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="reveal flex gap-8 fw">
+      <button class="btn btn-o" onclick="goto('stages')">← Retour aux stages</button>
+      <button class="btn btn-y" onclick="goto('stage-cavalons')">Stage 2ème année →</button>
+    </div>
+  </div></section>
+  <footer class="footer"><div class="footer-inner"><span>© 2026 Zinedine AMOR</span><div class="footer-links"><a onclick="goto('stages')">Stages</a></div></div></footer>
+</div>
+
+
+<!-- ═══════════ VEILLE ═══════════ -->
 <div class="page" id="page-watch">
   <section class="proj-hero wrap">
-    <span class="label">Veille technologique · Active</span>
+    <span class="label">Veille technologique · Active depuis oct. 2024</span>
     <h1>Éco-conception<br><em>logicielle</em></h1>
-    <p class="muted mt-16" style="max-width:580px;">Comment développer des applications qui consomment moins d'énergie, moins de ressources serveur, et qui contribuent à allonger la durée de vie des terminaux ?</p>
-    <button class="btn btn-o btn-sm mt-24" onclick="goto('watch-how')">Comment fonctionne cette veille →</button>
+    <p class="muted mt-16" style="max-width:560px;">Comment développer des logiciels qui consomment moins d'énergie, moins de ressources, et contribuent à allonger la durée de vie des terminaux ?</p>
   </section>
-
   <section class="sec-sm wrap">
-    <div class="grid-2 reveal">
-      <div>
-        <span class="label">Définition</span>
-        <h2 class="mt-8">De quoi parle-t-on ?</h2>
-        <p class="muted mt-16">L'éco-conception logicielle désigne les pratiques qui réduisent l'impact environnemental d'un logiciel tout au long de son cycle de vie : consommation CPU, mémoire, transferts réseau, poids des pages, durée de vie des terminaux.</p>
-        <p class="muted">En tant que développeur, nos choix techniques ont un impact direct : une page qui charge 3 Mo de JavaScript consomme beaucoup plus qu'une page optimisée.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="info-box"><p>🌍 Le numérique représente ~4% des émissions mondiales de CO₂.</p></div>
-        <div class="info-box"><p>⚡ Une page non optimisée peut consommer 10× plus d'énergie.</p></div>
-        <div class="info-box"><p>📱 Les terminaux sont souvent remplacés à cause de logiciels trop lourds.</p></div>
-        <div class="info-box"><p>⚙️ Éco-conception = performances = meilleure expérience utilisateur.</p></div>
-      </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--border)" class="reveal">
+      <div style="background:var(--black2);padding:26px"><span class="label">Définition</span><p class="muted mt-10" style="font-size:0.86rem;line-height:1.75">L'éco-conception logicielle regroupe les pratiques qui réduisent l'impact environnemental d'un logiciel : consommation CPU, mémoire, transferts réseau, poids des pages, durée de vie des terminaux.</p></div>
+      <div style="background:var(--black2);padding:26px;border-left:1px solid var(--border)"><span class="label">Pourquoi ce sujet</span><p class="muted mt-10" style="font-size:0.86rem;line-height:1.75">En tant que développeur, nos choix techniques ont un impact direct. Une page chargeant 3 Mo de JS peut consommer 10× plus qu'une page sobre. Éco-conception = bonnes pratiques de dev.</p></div>
     </div>
   </section>
-
   <section class="sec wrap">
-    <div class="sec-head reveal">
-      <span class="label">Articles & ressources</span>
-      <h2>Sources sélectionnées</h2>
-      <p>Articles triés par catégorie, issus de sources fiables et institutionnelles.</p>
-    </div>
+    <div class="sec-head reveal"><span class="label">18 sources sélectionnées</span><h2>Articles & ressources</h2><p>Triés par catégorie, issus de sources institutionnelles et techniques fiables.</p></div>
     <div class="filters" id="watch-filters">
       <button class="filter-btn active" data-cat="all">Tout afficher</button>
-      <button class="filter-btn" data-cat="referentiel">Normes & référentiels</button>
-      <button class="filter-btn" data-cat="outils">Outils de mesure</button>
-      <button class="filter-btn" data-cat="frontend">Optimisation front-end</button>
-      <button class="filter-btn" data-cat="backend">Back-end & infra</button>
+      <button class="filter-btn" data-cat="referentiel">Référentiels</button>
+      <button class="filter-btn" data-cat="outils">Outils</button>
+      <button class="filter-btn" data-cat="frontend">Front-end</button>
+      <button class="filter-btn" data-cat="backend">Back-end</button>
+      <button class="filter-btn" data-cat="sobriete">Sobriété</button>
       <button class="filter-btn" data-cat="actualite">Actualités</button>
-      <button class="filter-btn" data-cat="sobriete">Sobriété numérique</button>
     </div>
     <div class="watch-grid" id="watch-grid"></div>
-    <div class="mt-40" style="text-align:center;">
-      <button class="btn btn-o" onclick="goto('watch-how')">Comment cette veille est alimentée →</button>
+    <div class="info-box mt-32 reveal">
+      <p>💡 <strong>Comment ajouter un article</strong> — Dans le fichier HTML, trouve le tableau <code style="color:var(--yellow)">WATCH_ARTICLES</code> dans le JavaScript. Copie un objet existant et remplis : <code style="color:var(--yellow)">title</code>, <code style="color:var(--yellow)">url</code>, <code style="color:var(--yellow)">source</code>, <code style="color:var(--yellow)">category</code>, <code style="color:var(--yellow)">category_label</code>, <code style="color:var(--yellow)">date</code> (format AAAA-MM), <code style="color:var(--yellow)">summary</code>.</p>
     </div>
   </section>
-  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('watch-how')">Méthode</a><a onclick="goto('contact')">Contact</a></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>© 2026 Zinedine AMOR</span><div class="footer-links"><a onclick="goto('home')">Accueil</a><a onclick="goto('projects')">Projets</a></div></div></footer>
 </div>
 
 
-<!-- ═══════════════════════════════════════════
-     PAGE : COMMENT FONCTIONNE LA VEILLE
-═══════════════════════════════════════════ -->
-<div class="page" id="page-watch-how">
+<!-- ═══════════ E5 / E6 ═══════════ -->
+<div class="page" id="page-e5e6">
   <section class="proj-hero wrap">
-    <div class="back-link" onclick="goto('watch')">← Retour à la veille</div>
-    <span class="label">Méthode · Transparence</span>
-    <h1>Comment fonctionne<br><em>ma veille ?</em></h1>
-    <p class="muted mt-16" style="max-width:560px;">Explication concrète de comment les articles arrivent sur le site, comment je les sélectionne, et comment je maintiens le système à jour.</p>
+    <span class="label">BTS SIO SLAM · Session 2026</span>
+    <h1>Épreuves<br><em>E5 & E6</em></h1>
+    <p class="muted mt-16" style="max-width:580px;">Ce portfolio est le support officiel de mes deux épreuves orales, accessible en ligne pendant le jury.</p>
   </section>
   <section class="sec wrap">
-    <div class="cb">
-      <div class="reveal">
-        <span class="label">Vue d'ensemble</span>
-        <h2>Architecture du système</h2>
-        <div class="arch mt-20">
-          <span class="hl">1. Sources (flux RSS & sites institutionnels)</span><br>
-          &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-          <span class="hl">2. Script Python (fetch_watch.py)</span><br>
-          &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-          <span class="hl">3. Génération de watch.json</span><br>
-          &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-          <span class="hl">4. Validation manuelle</span><br>
-          &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-          <span class="hl">5. Affichage dynamique sur le site</span>
-        </div>
-      </div>
-      <hr>
-      <div class="reveal"><span class="label">Étapes détaillées</span><h2>Le processus</h2></div>
-      <div class="how-step reveal">
-        <div class="how-num">1</div>
-        <div class="how-content">
-          <h3>Identification des sources</h3>
-          <p>J'ai sélectionné manuellement des sources fiables : GreenIT.fr, RGESN (gouvernement), web.dev (Google), Smashing Magazine, ARCEP. Je privilégie les sources institutionnelles et les blogs techniques reconnus.</p>
-        </div>
-      </div>
-      <div class="how-step reveal">
-        <div class="how-num">2</div>
-        <div class="how-content">
-          <h3>Script Python de récupération RSS</h3>
-          <p>Un script Python interroge les flux RSS des sources définies. Pour chaque article, il extrait titre, URL, date, résumé et filtre selon des mots-clés liés à l'éco-conception.</p>
-          <div class="code-block mt-16">
-            <span class="kw">import</span> feedparser, json<br><br>
-            SOURCES = [<br>
-            &nbsp;&nbsp;{<span class="st">"name"</span>: <span class="st">"GreenIT.fr"</span>, <span class="st">"url"</span>: <span class="st">"https://greenit.fr/feed/"</span>},<br>
-            &nbsp;&nbsp;{<span class="st">"name"</span>: <span class="st">"web.dev"</span>, <span class="st">"url"</span>: <span class="st">"https://web.dev/feed.xml"</span>}<br>
-            ]<br><br>
-            <span class="kw">for</span> source <span class="kw">in</span> SOURCES:<br>
-            &nbsp;&nbsp;feed = feedparser.parse(source[<span class="st">"url"</span>])<br>
-            &nbsp;&nbsp;<span class="cm"># Filtrer et stocker dans watch.json</span>
-          </div>
-        </div>
-      </div>
-      <div class="how-step reveal">
-        <div class="how-num">3</div>
-        <div class="how-content">
-          <h3>Génération du fichier watch.json</h3>
-          <p>Le script génère <span class="inline-code">data/watch.json</span> avec tous les articles et leurs métadonnées. Ce fichier est la source de vérité pour l'affichage sur le site.</p>
-        </div>
-      </div>
-      <div class="how-step reveal">
-        <div class="how-num">4</div>
-        <div class="how-content">
-          <h3>Validation manuelle</h3>
-          <p>Après génération automatique, je relis les articles : je supprime les hors-sujet, les doublons, et j'ajoute manuellement des ressources pertinentes trouvées directement. C'est cette étape qui garantit la qualité.</p>
-        </div>
-      </div>
-      <div class="how-step reveal">
-        <div class="how-num">5</div>
-        <div class="how-content">
-          <h3>Affichage dynamique</h3>
-          <p>JavaScript lit <span class="inline-code">watch.json</span> via Fetch API et génère les cartes dynamiquement. Les filtres par catégorie fonctionnent sans rechargement de page.</p>
-        </div>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Sources utilisées</span>
-        <h2>D'où viennent les contenus ?</h2>
-        <div class="sources mt-24">
-          <div class="source-item"><div class="source-icon">🌿</div><div><div class="source-name">GreenIT.fr</div><div class="source-url">greenit.fr</div></div><span class="source-badge">RSS · Référentiel</span></div>
-          <div class="source-item"><div class="source-icon">🏛️</div><div><div class="source-name">RGESN — Référentiel Général d'Écoconception</div><div class="source-url">ecoresponsable.numerique.gouv.fr</div></div><span class="source-badge">Officiel</span></div>
-          <div class="source-item"><div class="source-icon">📊</div><div><div class="source-name">Ecoindex</div><div class="source-url">ecoindex.fr</div></div><span class="source-badge">Outil · RSS</span></div>
-          <div class="source-item"><div class="source-icon">🔧</div><div><div class="source-name">web.dev (Google)</div><div class="source-url">web.dev</div></div><span class="source-badge">RSS · Front-end</span></div>
-          <div class="source-item"><div class="source-icon">📰</div><div><div class="source-name">Smashing Magazine</div><div class="source-url">smashingmagazine.com</div></div><span class="source-badge">RSS · Front-end</span></div>
-          <div class="source-item"><div class="source-icon">📡</div><div><div class="source-name">ARCEP</div><div class="source-url">arcep.fr</div></div><span class="source-badge">Institutionnel</span></div>
-          <div class="source-item"><div class="source-icon">🖥️</div><div><div class="source-name">Boavizta</div><div class="source-url">boavizta.org</div></div><span class="source-badge">Recherche</span></div>
-        </div>
-      </div>
-      <hr>
-      <div class="reveal">
-        <span class="label">Fréquence & limites</span>
-        <h2>Honnêteté sur le système</h2>
-        <div class="compare mt-24">
-          <div class="compare-box green">
-            <div class="compare-title text-accent">Avantages</div>
-            <ul><li>Mise à jour régulière sans effort lourd</li><li>Sources fiables et vérifiées</li><li>Contenu catégorisé et filtrable</li><li>Simple et défendable à l'oral</li></ul>
-          </div>
-          <div class="compare-box">
-            <div class="compare-title muted">Limites connues</div>
-            <ul><li>Dépendant de la disponibilité des flux RSS</li><li>Validation manuelle chronophage</li><li>Résumés parfois incomplets dans les flux</li></ul>
-          </div>
-        </div>
-        <div class="grid-3 mt-24">
-          <div class="skill-group"><div class="skill-icon">⚙️</div><div class="skill-title">Automatique</div><ul class="skill-list"><li>Récupération RSS</li><li>Génération JSON</li><li>Filtrage mots-clés</li></ul></div>
-          <div class="skill-group"><div class="skill-icon">👤</div><div class="skill-title">Manuel</div><ul class="skill-list"><li>Validation articles</li><li>Ajout hors RSS</li><li>Correction résumés</li></ul></div>
-          <div class="skill-group"><div class="skill-icon">📅</div><div class="skill-title">Fréquence</div><ul class="skill-list"><li>Script : 1× par semaine</li><li>Validation : après chaque run</li><li>Sources : revue mensuelle</li></ul></div>
-        </div>
-      </div>
-      <hr>
-      <div class="reveal flex gap-8 fw">
-        <button class="btn btn-p" onclick="goto('watch')">Voir les articles →</button>
-      </div>
-    </div>
-  </section>
-  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('watch')">Veille</a></div></footer>
-</div>
-
-
-<!-- ═══════════════════════════════════════════
-     PAGE : ÉPREUVE E5
-═══════════════════════════════════════════ -->
-<div class="page" id="page-e5">
-  <section class="proj-hero wrap">
-    <span class="label">BTS SIO SLAM · Session 2026 · Coeff. 4</span>
-    <h1>Épreuve <em>E5</em></h1>
-    <p class="muted mt-16" style="max-width:620px;">Support et mise à disposition de services informatiques — 10 min d'exposé + 10 min d'entretien. Ce portfolio constitue le support officiel présenté au jury.</p>
-    <div class="proj-meta" style="margin-top:28px;">
-      <div class="meta-item"><span class="meta-label">Intitulé officiel</span><span class="meta-val">Support et mise à disposition de services informatiques</span></div>
-      <div class="meta-item"><span class="meta-label">Coefficient</span><span class="meta-val">4</span></div>
-      <div class="meta-item"><span class="meta-label">Durée totale</span><span class="meta-val">20 min (10 exposé + 10 entretien)</span></div>
-      <div class="meta-item"><span class="meta-label">Option</span><span class="meta-val">SLAM — Solutions Logicielles et Applications Métiers</span></div>
-    </div>
-  </section>
-
-  <section class="sec wrap">
-
-    <!-- 4 CRITÈRES OFFICIELS DU JURY -->
-    <div class="sec-head reveal">
-      <span class="label">Grille d'évaluation officielle</span>
-      <h2>Les 4 critères du jury</h2>
-      <p>Ce sont ces 4 critères, issus de l'arrêté du 8 juillet 2024, qui structurent la notation.</p>
-    </div>
-    <div class="grid-3 reveal" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
-      <div class="skill-group" style="border-left:3px solid var(--accent);">
-        <div class="skill-icon">🎯</div>
-        <div class="skill-title">Critère 1</div>
-        <p style="font-size:0.87rem;color:var(--text);margin-bottom:8px;">Appropriation des compétences</p>
-        <p style="font-size:0.80rem;color:var(--muted);">Je démontre que je maîtrise les compétences du domaine professionnel SLAM, pas que je les récite.</p>
-      </div>
-      <div class="skill-group" style="border-left:3px solid var(--accent);">
-        <div class="skill-icon">🔧</div>
-        <div class="skill-title">Critère 2</div>
-        <p style="font-size:0.87rem;color:var(--text);margin-bottom:8px;">Mise en œuvre des méthodes et outils</p>
-        <p style="font-size:0.80rem;color:var(--muted);">Je montre quels outils j'ai utilisés concrètement : Git, VS Code, MySQL, MongoDB, CodeIgniter…</p>
-      </div>
-      <div class="skill-group" style="border-left:3px solid var(--accent);">
-        <div class="skill-icon">🔍</div>
-        <div class="skill-title">Critère 3</div>
-        <p style="font-size:0.87rem;color:var(--text);margin-bottom:8px;">Qualité de l'analyse</p>
-        <p style="font-size:0.80rem;color:var(--muted);">Je sais expliquer mes choix techniques, identifier les difficultés et tirer un bilan critique.</p>
-      </div>
-      <div class="skill-group" style="border-left:3px solid var(--accent);">
-        <div class="skill-icon">🗣️</div>
-        <div class="skill-title">Critère 4</div>
-        <p style="font-size:0.87rem;color:var(--text);margin-bottom:8px;">Qualité de la communication</p>
-        <p style="font-size:0.80rem;color:var(--muted);">Je présente de façon structurée, claire et professionnelle, avec un vocabulaire technique adapté.</p>
-      </div>
-    </div>
-
-    <hr>
-
-    <!-- TABLEAU DE SYNTHÈSE OFFICIEL -->
-    <div class="sec-head reveal">
-      <span class="label">Annexe VI-1 — Document officiel E5</span>
-      <h2>Tableau de synthèse des compétences</h2>
-      <p>Les 6 blocs de compétences du référentiel BTS SIO couverts par mes réalisations en formation et en stage.</p>
-    </div>
-
-    <div class="reveal" style="overflow-x:auto;margin-top:8px;">
-      <table style="width:100%;border-collapse:collapse;font-size:0.83rem;">
-        <thead>
-          <tr style="background:var(--surface2);text-transform:uppercase;font-size:0.68rem;letter-spacing:0.12em;color:var(--accent);">
-            <th style="padding:14px 18px;text-align:left;border-bottom:2px solid var(--accent);min-width:180px;">Bloc de compétences</th>
-            <th style="padding:14px 18px;text-align:left;border-bottom:2px solid var(--accent);">Compétence officielle</th>
-            <th style="padding:14px 18px;text-align:left;border-bottom:2px solid var(--accent);">Contexte de mise en œuvre</th>
-            <th style="padding:14px 18px;text-align:left;border-bottom:2px solid var(--accent);">Outils utilisés</th>
-            <th style="padding:14px 18px;text-align:left;border-bottom:2px solid var(--accent);">Niveau</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:14px 18px;color:var(--accent);font-weight:500;">B1 — Patrimoine informatique</td>
-            <td style="padding:14px 18px;">Gérer le patrimoine informatique</td>
-            <td style="padding:14px 18px;color:var(--muted);font-size:0.80rem;">Gestion de l'environnement de développement, configuration des outils, organisation du code source en formation et en stage</td>
-            <td style="padding:14px 18px;"><span class="tag">Git</span> <span class="tag">GitHub</span> <span class="tag">VS Code</span></td>
-            <td style="padding:14px 18px;"><span style="background:var(--accent-dim);color:var(--accent);padding:3px 10px;border-radius:4px;font-size:0.71rem;">✓ Acquis</span></td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border);background:var(--surface);">
-            <td style="padding:14px 18px;color:var(--accent);font-weight:500;">B2 — Réponse aux incidents</td>
-            <td style="padding:14px 18px;">Répondre aux incidents et aux demandes d'assistance</td>
-            <td style="padding:14px 18px;color:var(--muted);font-size:0.80rem;">Analyse des besoins utilisateurs, correction de bugs, adaptation du code suite aux retours — projet Colloques et stage EquiProgress</td>
-            <td style="padding:14px 18px;"><span class="tag">PHP</span> <span class="tag">MySQL</span> <span class="tag">CodeIgniter</span></td>
-            <td style="padding:14px 18px;"><span style="background:var(--accent-dim);color:var(--accent);padding:3px 10px;border-radius:4px;font-size:0.71rem;">✓ Acquis</span></td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:14px 18px;color:var(--accent);font-weight:500;">B3 — Présence en ligne</td>
-            <td style="padding:14px 18px;">Développer la présence en ligne de l'organisation</td>
-            <td style="padding:14px 18px;color:var(--muted);font-size:0.80rem;">Conception et déploiement de ce portfolio professionnel sur GitHub Pages — vitrine numérique de mon parcours BTS</td>
-            <td style="padding:14px 18px;"><span class="tag">HTML</span> <span class="tag">CSS</span> <span class="tag">JS</span> <span class="tag">GitHub Pages</span></td>
-            <td style="padding:14px 18px;"><span style="background:var(--accent-dim);color:var(--accent);padding:3px 10px;border-radius:4px;font-size:0.71rem;">✓ Acquis</span></td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border);background:var(--surface);">
-            <td style="padding:14px 18px;color:var(--accent);font-weight:500;">B4 — Mode projet</td>
-            <td style="padding:14px 18px;">Travailler en mode projet</td>
-            <td style="padding:14px 18px;color:var(--muted);font-size:0.80rem;">Projet Colloques en équipe : répartition des tâches, coordination, respect du cahier des charges, livraison d'une application fonctionnelle</td>
-            <td style="padding:14px 18px;"><span class="tag">Git</span> <span class="tag">Méthode agile</span></td>
-            <td style="padding:14px 18px;"><span style="background:var(--accent-dim);color:var(--accent);padding:3px 10px;border-radius:4px;font-size:0.71rem;">✓ Acquis</span></td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:14px 18px;color:var(--accent);font-weight:500;">B5 — Mise à disposition</td>
-            <td style="padding:14px 18px;">Mettre à disposition des utilisateurs un service informatique</td>
-            <td style="padding:14px 18px;color:var(--muted);font-size:0.80rem;">Développement, tests et livraison d'applications fonctionnelles : application web Colloques (PHP/MySQL) et gestionnaire d'événements (Python/MongoDB)</td>
-            <td style="padding:14px 18px;"><span class="tag">PHP</span> <span class="tag">Python</span> <span class="tag">MongoDB</span> <span class="tag">MySQL</span></td>
-            <td style="padding:14px 18px;"><span style="background:var(--accent-dim);color:var(--accent);padding:3px 10px;border-radius:4px;font-size:0.71rem;">✓ Acquis</span></td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border);background:var(--surface);">
-            <td style="padding:14px 18px;color:var(--accent);font-weight:500;">B6 — Développement professionnel</td>
-            <td style="padding:14px 18px;">Organiser son développement professionnel</td>
-            <td style="padding:14px 18px;color:var(--muted);font-size:0.80rem;">Veille technologique active sur l'éco-conception logicielle, autoformation, construction du portfolio comme outil d'identité professionnelle</td>
-            <td style="padding:14px 18px;"><span class="tag">RSS</span> <span class="tag">GreenIT</span> <span class="tag">web.dev</span></td>
-            <td style="padding:14px 18px;"><span style="background:var(--accent-dim);color:var(--accent);padding:3px 10px;border-radius:4px;font-size:0.71rem;">✓ Acquis</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <hr>
-
-    <!-- FICHE D'ENGAGEMENT -->
+    <!-- E5 -->
     <div class="reveal">
-      <span class="label">Document pivot de l'épreuve</span>
-      <h2>Fiche d'engagement étudiant</h2>
-      <div class="info-box">
-        <p>⚠️ Sans la fiche d'engagement, l'épreuve E5 ne peut pas avoir lieu. C'est le document officiel remis au jury avec le portfolio.</p>
-      </div>
-      <p class="muted mt-16">Ma fiche d'engagement présente les activités professionnelles conduites pendant ma formation, structurées selon les 5 points exigés par le référentiel :</p>
-      <div class="grid-3 mt-24" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));">
-        <div class="skill-group">
-          <div class="skill-icon">🏢</div>
-          <div class="skill-title">1 — Contexte</div>
-          <p style="font-size:0.80rem;color:var(--muted);">Présentation de l'environnement technique et du cadre de chaque activité</p>
-        </div>
-        <div class="skill-group">
-          <div class="skill-icon">⚙️</div>
-          <div class="skill-title">2 — Description</div>
-          <p style="font-size:0.80rem;color:var(--muted);">Ce que j'ai fait concrètement, mes actions, mes livrables</p>
-        </div>
-        <div class="skill-group">
-          <div class="skill-icon">🛠️</div>
-          <div class="skill-title">3 — Démarches & outils</div>
-          <p style="font-size:0.80rem;color:var(--muted);">Méthodes, logiciels, protocoles utilisés pour chaque réalisation</p>
-        </div>
-        <div class="skill-group">
-          <div class="skill-icon">📊</div>
-          <div class="skill-title">4 — Bilan des activités</div>
-          <p style="font-size:0.80rem;color:var(--muted);">Résultats obtenus, difficultés rencontrées et solutions apportées</p>
-        </div>
-        <div class="skill-group">
-          <div class="skill-icon">🎓</div>
-          <div class="skill-title">5 — Bilan de compétences</div>
-          <p style="font-size:0.80rem;color:var(--muted);">Lien explicite avec les blocs de compétences du référentiel BTS SIO</p>
-        </div>
-      </div>
-    </div>
-
-    <hr>
-
-    <!-- RÉALISATIONS PRÉSENTÉES -->
-    <div class="sec-head reveal">
-      <span class="label">Activités professionnelles conduites</span>
-      <h2>Mes réalisations en détail</h2>
-      <p>Chaque réalisation est documentée avec : contexte, besoin, ma contribution personnelle, outils, difficultés, bilan.</p>
-    </div>
-
-    <div class="grid-3 reveal">
-      <div class="card">
-        <div class="card-type">Projet d'équipe · PHP / CodeIgniter · MySQL</div>
-        <h3 class="card-title">Application de gestion de colloques</h3>
-        <p class="card-desc">Application MVC développée en équipe dans un contexte CVVEN. Gestion d'événements, inscription de participants, back-office.</p>
-        <div class="tags"><span class="tag tag-a">B2</span><span class="tag tag-a">B4</span><span class="tag tag-a">B5</span><span class="tag">MVC</span><span class="tag">Travail en équipe</span></div>
-        <div style="margin-top:16px;padding:10px 14px;background:var(--surface2);border-radius:var(--r);font-size:0.78rem;color:var(--muted);">
-          <strong style="color:var(--text);">Ma contribution :</strong> Authentification, modèles SQL, intégration des vues, tests fonctionnels
-        </div>
-        <button class="btn btn-p btn-sm" onclick="goto('proj-equipe')" style="margin-top:16px;">Voir la fiche complète →</button>
-      </div>
-      <div class="card">
-        <div class="card-type">Projet individuel · Python / MongoDB · NoSQL</div>
-        <h3 class="card-title">Gestionnaire d'événements NoSQL</h3>
-        <p class="card-desc">Application backend réalisée seul. Démontre l'autonomie, la maîtrise du CRUD et la compréhension des différences SQL/NoSQL.</p>
-        <div class="tags"><span class="tag tag-a">B5</span><span class="tag tag-a">B6</span><span class="tag">Autonomie</span><span class="tag">CRUD complet</span></div>
-        <div style="margin-top:16px;padding:10px 14px;background:var(--surface2);border-radius:var(--r);font-size:0.78rem;color:var(--muted);">
-          <strong style="color:var(--text);">Ma contribution :</strong> 100% du développement — conception, code, tests
-        </div>
-        <button class="btn btn-p btn-sm" onclick="goto('proj-solo')" style="margin-top:16px;">Voir la fiche complète →</button>
-      </div>
-      <div class="card">
-        <div class="card-type">Stage · EquiProgress / Horse Planner</div>
-        <h3 class="card-title">Analyse fonctionnelle & UX</h3>
-        <p class="card-desc">Analyse du besoin métier, réflexion UX/UI et étude d'un agent IA dans une application de gestion équestre professionnelle.</p>
-        <div class="tags"><span class="tag tag-a">B1</span><span class="tag tag-a">B2</span><span class="tag">Analyse</span><span class="tag">UX/UI</span><span class="tag">IA</span></div>
-        <div style="margin-top:16px;padding:10px 14px;background:var(--surface2);border-radius:var(--r);font-size:0.78rem;color:var(--muted);">
-          <strong style="color:var(--text);">Apport :</strong> Vision métier réelle, communication avec des utilisateurs professionnels
-        </div>
-        <button class="btn btn-o btn-sm" onclick="goto('proj-stage')" style="margin-top:16px;">Voir l'expérience →</button>
-      </div>
-    </div>
-
-    <div class="card reveal" style="margin-top:22px;">
-      <div class="card-type">Portfolio · GitHub Pages · HTML / CSS / JS</div>
-      <h3 class="card-title">Ce portfolio — support officiel E5</h3>
-      <div class="grid-2" style="gap:32px;margin-top:16px;">
+      <div style="display:grid;grid-template-columns:56px 1fr;gap:24px;align-items:start">
+        <div style="background:var(--yellow);color:var(--black);font-family:var(--display);font-size:1.6rem;font-weight:800;width:56px;height:56px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:var(--r)">E5</div>
         <div>
-          <p class="muted" style="font-size:0.87rem;">Ce site est lui-même une réalisation technique qui couvre les blocs B3 (présence en ligne) et B6 (développement professionnel). Il est conçu en HTML/CSS/JS pur, sans framework, et déployé sur GitHub Pages.</p>
-          <div class="tags" style="margin-top:16px;"><span class="tag tag-a">B3</span><span class="tag tag-a">B6</span><span class="tag">HTML sémantique</span><span class="tag">CSS custom</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span></div>
+          <span class="label">Coeff. 4 · CCF · 10 min exposé + 10 min entretien</span>
+          <h2 class="mt-8">Support et mise à disposition de services informatiques</h2>
+          <p class="muted mt-10" style="font-size:0.87rem">Épreuve orale en CCF. Le jury consulte ce portfolio pendant l'épreuve. Support officiel obligatoire.</p>
         </div>
+      </div>
+    </div>
+    <div class="mt-28 reveal">
+      <span class="label">4 critères d'évaluation</span>
+      <div class="grid-bordered mt-16" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+        <div class="card"><div class="card-type">Critère 1</div><h3 class="card-title">Appropriation des compétences</h3><p class="card-desc">Je démontre que je maîtrise les compétences SLAM concrètement — pas que je les récite.</p></div>
+        <div class="card"><div class="card-type">Critère 2</div><h3 class="card-title">Méthodes et outils</h3><p class="card-desc">Flask, CodeIgniter 4, MongoDB, MySQL, Git, Figma, Power Automate — je justifie chaque choix.</p></div>
+        <div class="card"><div class="card-type">Critère 3</div><h3 class="card-title">Qualité de l'analyse</h3><p class="card-desc">J'explique mes choix techniques, identifie les difficultés, tire un bilan critique honnête.</p></div>
+        <div class="card"><div class="card-type">Critère 4</div><h3 class="card-title">Qualité de la communication</h3><p class="card-desc">Présentation structurée, vocabulaire technique adapté, capable de répondre au jury.</p></div>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <!-- E6 -->
+    <div class="reveal">
+      <div style="display:grid;grid-template-columns:56px 1fr;gap:24px;align-items:start">
+        <div style="background:var(--yellow);color:var(--black);font-family:var(--display);font-size:1.6rem;font-weight:800;width:56px;height:56px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:var(--r)">E6</div>
         <div>
-          <ul class="skill-list">
-            <li>Navigation multi-pages en JS pur</li>
-            <li>Système de veille avec données embarquées</li>
-            <li>Design responsive mobile/desktop</li>
-            <li>Déployé et accessible en ligne</li>
-            <li>Hébergé sur GitHub — code versionné</li>
-          </ul>
+          <span class="label">Coeff. 4 · Pratique & Oral · ~2h</span>
+          <h2 class="mt-8">Conception et développement d'applications — SLAM</h2>
+          <p class="muted mt-10" style="font-size:0.87rem">2 situations professionnelles documentées + mise en situation réelle sur une problématique client. Le jury évalue : concevoir et développer une solution applicative · maintenance · gestion des données.</p>
         </div>
       </div>
     </div>
+    <div class="mt-28 reveal">
+      <span class="label">Mes 2 situations E6</span>
+      <div class="grid-bordered mt-16">
+        <div class="card"><div class="card-type">Situation 1 · Individuel</div><h3 class="card-title">CVVEN Wave</h3><p class="card-desc">Python + Flask + MongoDB + WebSockets. 100% seul. Architecture backend, temps réel, sécurité, NoSQL.</p><button class="btn btn-y btn-sm mt-12" onclick="goto('proj-wave')">Fiche →</button></div>
+        <div class="card"><div class="card-type">Situation 2 · Groupe</div><h3 class="card-title">Réservation d'hôtel</h3><p class="card-desc">PHP + CodeIgniter 4 + MySQL. Ma partie : AuthController, AuthFilter, AdminFilter, sessions. MVC, sécurité, framework PHP.</p><button class="btn btn-y btn-sm mt-12" onclick="goto('proj-hotel')">Fiche →</button></div>
+      </div>
+    </div>
 
-    <hr>
+    <div class="sep"></div>
 
-    <!-- VEILLE -->
+    <!-- Tableau synthèse -->
     <div class="reveal">
-      <span class="label">Bloc B6 — Développement professionnel</span>
-      <h2>Veille technologique — Éco-conception logicielle</h2>
-      <p class="muted mt-16">Comment développer des applications qui consomment moins d'énergie, moins de ressources, et qui contribuent à allonger la durée de vie des terminaux ?</p>
-      <div class="grid-3 mt-24">
-        <div class="skill-group">
-          <div class="skill-icon">📡</div>
-          <div class="skill-title">Sources suivies</div>
-          <ul class="skill-list"><li>GreenIT.fr</li><li>web.dev (Google)</li><li>ARCEP / RGESN gov.fr</li><li>Smashing Magazine</li><li>Boavizta (open source)</li></ul>
-        </div>
-        <div class="skill-group">
-          <div class="skill-icon">🔧</div>
-          <div class="skill-title">Méthode de veille</div>
-          <ul class="skill-list"><li>Flux RSS automatisés</li><li>Validation manuelle des articles</li><li>Catégorisation par thème</li><li>Mise à jour hebdomadaire</li><li>Revue mensuelle des sources</li></ul>
-        </div>
-        <div class="skill-group">
-          <div class="skill-icon">📋</div>
-          <div class="skill-title">Thèmes couverts</div>
-          <ul class="skill-list"><li>Normes & référentiels (RGESN)</li><li>Outils de mesure (Ecoindex, Lighthouse)</li><li>Optimisation front-end</li><li>Back-end sobre</li><li>Sobriété numérique</li></ul>
-        </div>
-      </div>
-      <div class="flex gap-8 fw mt-24">
-        <button class="btn btn-p" onclick="goto('watch')">Consulter les 12 articles →</button>
+      <span class="label">Tableau de synthèse — Annexe E5 officielle</span>
+      <h2 class="mt-12">Compétences couvertes</h2>
+      <div style="overflow-x:auto;margin-top:22px">
+        <table class="comp-table">
+          <thead><tr><th>Compétence</th><th>Réalisation associée</th><th>✓</th></tr></thead>
+          <tbody>
+            <tr><td>Concevoir et développer une solution applicative</td><td>CVVEN Wave — projet solo complet (Flask/MongoDB)</td><td><span class="badge">✓</span></td></tr>
+            <tr><td>Gérer les données NoSQL</td><td>CVVEN Wave — collections MongoDB (users, salons, playlists)</td><td><span class="badge">✓</span></td></tr>
+            <tr><td>Gérer les données SQL / relationnel</td><td>Hôtel Réservation — 4 tables, clés étrangères, migrations</td><td><span class="badge">✓</span></td></tr>
+            <tr><td>Sécuriser une application</td><td>CVVEN Wave (bcrypt, anti-brute force) + Hôtel (CSRF, filtres)</td><td><span class="badge">✓</span></td></tr>
+            <tr><td>Mettre en œuvre un framework MVC</td><td>Hôtel Réservation — CodeIgniter 4, routes, contrôleurs, filtres</td><td><span class="badge">✓</span></td></tr>
+            <tr><td>Travailler en mode projet / équipe</td><td>Hôtel Réservation + Gestion de colloques CVVEN</td><td><span class="badge">✓</span></td></tr>
+            <tr><td>Travailler en autonomie complète</td><td>CVVEN Wave — développé seul de A à Z</td><td><span class="badge">✓</span></td></tr>
+            <tr><td>Analyser le besoin fonctionnel</td><td>Stage Cavalons — analyse cahier des charges EquiProgress</td><td><span class="badge">✓</span></td></tr>
+            <tr><td>Concevoir des interfaces UX/UI</td><td>Stage Cavalons — maquettage Figma EquiProgress</td><td><span class="badge">✓</span></td></tr>
+            <tr><td>Automatiser des processus</td><td>Stage Allianz — flux Power Automate gestion emails</td><td><span class="badge">✓</span></td></tr>
+            <tr><td>Mettre en œuvre une veille technologique</td><td>Veille éco-conception — active depuis oct. 2024, 18 sources</td><td><span class="badge">✓</span></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
-
-    <hr>
-
-    <!-- STAGE -->
-    <div class="reveal">
-      <span class="label">Expérience en entreprise</span>
-      <h2>Stage — EquiProgress / Horse Planner</h2>
-      <p class="muted mt-16">Application de gestion équestre professionnelle. J'ai travaillé sur l'analyse du besoin, la réflexion UX/UI et l'étude d'intégration d'un agent IA.</p>
-      <div class="info-box mt-16">
-        <p>Le stage m'a apporté une dimension que les projets scolaires ne donnent pas : travailler sur un vrai produit, avec de vrais utilisateurs, dans un contexte métier que je ne connaissais pas. J'ai dû analyser, questionner, m'adapter.</p>
-      </div>
-      <button class="btn btn-o btn-sm mt-24" onclick="goto('proj-stage')">Voir la fiche de stage →</button>
-    </div>
-
   </section>
-  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a><a onclick="goto('contact')">Contact</a></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>© 2026 Zinedine AMOR · BTS SIO SLAM</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('stages')">Stages</a><a onclick="goto('watch')">Veille</a></div></div></footer>
 </div>
 
 
-<!-- ═══════════════════════════════════════════
-     PAGE : CONTACT
-═══════════════════════════════════════════ -->
-<div class="page" id="page-contact">
-  <section class="proj-hero wrap">
-    <span class="label">Contact</span>
-    <h1>Me <em>contacter</em></h1>
-  </section>
-  <section class="sec wrap">
-    <div class="contact-grid">
-      <div class="reveal">
-        <span class="label">Formulaire</span>
-        <h2 class="mt-8">Envoyer un message</h2>
-        <div class="cform mt-24">
-          <div class="fg"><label>Nom</label><input type="text" placeholder="Votre nom"></div>
-          <div class="fg"><label>Email</label><input type="email" placeholder="votre@email.fr"></div>
-          <div class="fg"><label>Message</label><textarea rows="5" placeholder="Votre message…"></textarea></div>
-          <button class="btn btn-p">Envoyer →</button>
-        </div>
-      </div>
-      <div class="reveal">
-        <span class="label">Informations</span>
-        <h2 class="mt-8">Zinedine Amor</h2>
-        <p class="muted mt-16">Étudiant en BTS SIO option SLAM, en recherche active d'opportunités pour mettre en pratique mes compétences en développement.</p>
-        <div class="sources mt-24">
-          <div class="source-item"><div class="source-icon">📧</div><div><div class="source-name">Email</div><div class="source-url"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bbc1d2d5dedfd2d5de95dad6d4c9fbded6dad2d795ddc9">[email&#160;protected]</a></div></div></div>
-          <div class="source-item"><div class="source-icon">🎓</div><div><div class="source-name">Formation</div><div class="source-url">BTS SIO option SLAM — 2024–2026</div></div></div>
-        </div>
-        <div class="info-box mt-24"><p>Ce portfolio a été conçu comme support d'épreuve BTS SIO SLAM.</p></div>
-      </div>
-    </div>
-  </section>
-  <footer class="footer wrap"><span>© 2026 Zinedine Amor</span><div class="footer-links"><a onclick="goto('projects')">Projets</a><a onclick="goto('watch')">Veille</a></div></footer>
-</div>
-
-
-<!-- ═══════════════════════════════════════════
-     JAVASCRIPT
-═══════════════════════════════════════════ -->
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-// ── Données de veille (embarquées directement) ──
+<!-- ═══════════ JS ═══════════ -->
+<script>
+// ─────────────────────────────────────────────────────────────────
+// VEILLE — Pour ajouter un article, copie un objet dans ce tableau
+// Champs : title, url, source, category, category_label, date, summary
+// Catégories : referentiel | outils | frontend | backend | sobriete | actualite
+// ─────────────────────────────────────────────────────────────────
 const WATCH_ARTICLES = [
-  { title: "RGESN : le Référentiel Général d'Écoconception de Services Numériques", url: "https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/", source: "numerique.gouv.fr", category: "referentiel", category_label: "Normes & référentiels", date: "2024-11", summary: "Référentiel officiel du gouvernement français définissant les critères d'écoconception applicables aux services numériques : hébergement, front-end, back-end, stratégie de contenu." },
-  { title: "Ecoindex : mesurer l'impact environnemental d'une page web", url: "https://www.ecoindex.fr/", source: "ecoindex.fr", category: "outils", category_label: "Outils de mesure", date: "2024-10", summary: "Outil open source qui attribue une note de A à G à une page web selon son poids, le nombre de requêtes et la complexité du DOM. Référence pour évaluer l'impact d'un site." },
-  { title: "Performance web et éco-conception : les mêmes leviers", url: "https://web.dev/performance/", source: "web.dev", category: "frontend", category_label: "Optimisation front-end", date: "2024-12", summary: "Google explique comment lazy loading, compression d'images et code splitting correspondent directement aux pratiques d'éco-conception. Optimiser = consommer moins." },
-  { title: "Le poids des pages web : état des lieux 2024", url: "https://httparchive.org/reports/page-weight", source: "HTTP Archive", category: "actualite", category_label: "Actualités", date: "2024-12", summary: "Rapport annuel : une page web médiane dépasse 2 Mo en 2024. L'écart entre sites optimisés et la moyenne montre les gains possibles par l'éco-conception." },
-  { title: "GreenIT : comprendre l'empreinte numérique mondiale", url: "https://www.greenit.fr/etude-empreinte-environnementale-du-numerique-mondial/", source: "GreenIT.fr", category: "referentiel", category_label: "Normes & référentiels", date: "2024-09", summary: "Étude de référence sur l'empreinte environnementale mondiale du numérique : consommation d'énergie, émissions CO₂, comparaison terminaux / réseaux / data centers." },
-  { title: "Optimiser les images pour le web : le guide complet", url: "https://web.dev/fast/#optimize-your-images", source: "web.dev", category: "frontend", category_label: "Optimisation front-end", date: "2024-11", summary: "Formats modernes (WebP, AVIF), compression, lazy loading natif, srcset. Les images représentent 50 à 70 % du poids d'une page — c'est le levier le plus rapide." },
-  { title: "Hébergement numérique responsable : quels critères choisir ?", url: "https://www.greenit.fr/hebergement-web-ecologique/", source: "GreenIT.fr", category: "backend", category_label: "Back-end & infrastructure", date: "2024-10", summary: "Critères pour choisir un hébergeur responsable : PUE, source d'énergie, localisation des serveurs, politique de gestion matérielle. Guide pratique pour développeurs." },
-  { title: "Lighthouse : auditer performances et accessibilité", url: "https://developer.chrome.com/docs/lighthouse/", source: "Chrome Developers", category: "outils", category_label: "Outils de mesure", date: "2024-10", summary: "Outil Chrome DevTools pour mesurer performances, accessibilité, bonnes pratiques et SEO. Indispensable pour identifier les gains rapides en éco-conception front-end." },
-  { title: "Sobriété numérique : dépasser le greenwashing", url: "https://www.institutnr.org/", source: "Institut INR", category: "sobriete", category_label: "Sobriété numérique", date: "2024-11", summary: "L'INR publie sur la sobriété numérique réelle : allongement durée de vie des équipements, réduction des fonctionnalités inutiles, conception frugale. Au-delà des discours." },
-  { title: "Chiffres clés de l'impact environnemental du numérique", url: "https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-et-transversaux/lempreinte-environnementale-du-numerique.html", source: "ARCEP", category: "actualite", category_label: "Actualités", date: "2024-12", summary: "Rapport officiel ARCEP sur l'empreinte environnementale du numérique en France : consommation énergétique, terminaux, réseaux et projections à 2030." },
-  { title: "CSS efficace : éviter les sélecteurs coûteux", url: "https://smashingmagazine.com/", source: "Smashing Magazine", category: "frontend", category_label: "Optimisation front-end", date: "2024-08", summary: "Les sélecteurs CSS complexes et les règles inutilisées alourdissent le calcul du navigateur. Guide pour écrire un CSS plus sobre et performant." },
-  { title: "Boavizta : mesurer l'empreinte carbone des logiciels", url: "https://boavizta.org/", source: "Boavizta", category: "outils", category_label: "Outils de mesure", date: "2024-09", summary: "Organisation qui développe des outils open source pour mesurer et réduire l'empreinte environnementale des équipements et logiciels numériques." }
+  { title:"RGESN : le Référentiel Général d'Écoconception de Services Numériques", url:"https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/", source:"numerique.gouv.fr", category:"referentiel", category_label:"Référentiels", date:"2024-10", summary:"Référentiel officiel du gouvernement français : 79 critères d'écoconception pour les services numériques — hébergement, front-end, back-end, stratégie de contenu. La référence absolue pour tout projet numérique responsable." },
+  { title:"Ecoindex : mesurer l'impact environnemental d'une page web", url:"https://www.ecoindex.fr/", source:"ecoindex.fr", category:"outils", category_label:"Outils", date:"2024-10", summary:"Outil open source qui attribue une note de A à G à une page web selon son poids, le nombre de requêtes et la complexité du DOM. Indispensable pour mesurer l'impact concret d'un site." },
+  { title:"Performance web et éco-conception : les mêmes leviers", url:"https://web.dev/performance/", source:"web.dev (Google)", category:"frontend", category_label:"Front-end", date:"2024-11", summary:"Google démontre que lazy loading, compression d'images, code splitting et minification CSS/JS sont à la fois des techniques de performance ET d'éco-conception. Optimiser = consommer moins." },
+  { title:"Le poids des pages web en 2024 : état des lieux", url:"https://httparchive.org/reports/page-weight", source:"HTTP Archive", category:"actualite", category_label:"Actualités", date:"2024-12", summary:"Rapport annuel : la page médiane dépasse 2,5 Mo en 2024. L'écart entre sites optimisés et la moyenne mondiale montre les gains considérables encore possibles par l'éco-conception." },
+  { title:"GreenIT : empreinte environnementale du numérique mondial", url:"https://www.greenit.fr/etude-empreinte-environnementale-du-numerique-mondial/", source:"GreenIT.fr", category:"referentiel", category_label:"Référentiels", date:"2024-09", summary:"Étude de référence : consommation d'énergie, émissions CO₂, comparaison terminaux / réseaux / datacenters. Essentielle pour comprendre où agir en priorité." },
+  { title:"Optimiser les images pour le web : guide complet", url:"https://web.dev/fast/#optimize-your-images", source:"web.dev (Google)", category:"frontend", category_label:"Front-end", date:"2024-11", summary:"Formats modernes (WebP, AVIF), compression, lazy loading natif, srcset. Les images = 50 à 70 % du poids d'une page. Levier d'optimisation le plus immédiat." },
+  { title:"Hébergement numérique responsable : quels critères ?", url:"https://www.greenit.fr/hebergement-web-ecologique/", source:"GreenIT.fr", category:"backend", category_label:"Back-end", date:"2024-10", summary:"Choisir un hébergeur responsable : PUE, source d'énergie renouvelable, localisation des serveurs, politique matérielle. Guide pratique pour les développeurs." },
+  { title:"Lighthouse : auditer performance et accessibilité", url:"https://developer.chrome.com/docs/lighthouse/", source:"Chrome Developers", category:"outils", category_label:"Outils", date:"2024-10", summary:"Outil Chrome DevTools : mesure performances, accessibilité, bonnes pratiques, éco-conception front-end. Score 0–100 avec détail des optimisations à effectuer." },
+  { title:"Sobriété numérique : dépasser le greenwashing", url:"https://www.institutnr.org/", source:"Institut INR", category:"sobriete", category_label:"Sobriété", date:"2024-11", summary:"L'INR publie sur la sobriété numérique réelle : allongement de la durée de vie des équipements, réduction des fonctionnalités inutiles, conception frugale. Au-delà des discours marketing." },
+  { title:"ARCEP : impact environnemental du numérique en France", url:"https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-et-transversaux/lempreinte-environnementale-du-numerique.html", source:"ARCEP", category:"actualite", category_label:"Actualités", date:"2024-12", summary:"Rapport officiel : consommation énergétique, poids des terminaux vs réseaux vs datacenters, projections à 2030. Source institutionnelle de référence." },
+  { title:"CSS efficace : éviter les sélecteurs coûteux", url:"https://smashingmagazine.com/", source:"Smashing Magazine", category:"frontend", category_label:"Front-end", date:"2024-08", summary:"Sélecteurs complexes et règles inutilisées alourdissent le moteur de rendu. Guide pour un CSS sobre, performant et maintenable." },
+  { title:"Boavizta : mesurer l'empreinte carbone des logiciels", url:"https://boavizta.org/", source:"Boavizta", category:"outils", category_label:"Outils", date:"2024-09", summary:"Organisation développant des outils open source pour mesurer et réduire l'empreinte environnementale des équipements et logiciels. API et méthodologies utilisables par les équipes dev." },
+  { title:"JavaScript minimal : charger seulement ce dont on a besoin", url:"https://web.dev/reduce-javascript-payloads-with-code-splitting/", source:"web.dev (Google)", category:"frontend", category_label:"Front-end", date:"2024-09", summary:"Code splitting et tree shaking : ne charger que le JS utilisé. Réduction de 30 à 60 % du poids JS souvent possible sans perte de fonctionnalité." },
+  { title:"Numérique : 4 % des émissions mondiales de CO₂", url:"https://theshiftproject.org/article/deployer-la-sobriete-numerique-rapport-shift/", source:"The Shift Project", category:"sobriete", category_label:"Sobriété", date:"2024-10", summary:"Rapport du Shift Project : le numérique émet autant que l'aviation mondiale. Pistes concrètes par acteur — dont les développeurs — pour réduire cet impact." },
+  { title:"Minifier CSS et JS : gains concrets en production", url:"https://developers.google.com/speed/docs/insights/MinifyResources", source:"Google Developers", category:"frontend", category_label:"Front-end", date:"2024-08", summary:"La minification + compression gzip/Brotli réduit le poids des ressources de 60 à 90 %. Gain immédiat avec des outils comme Terser, cssnano ou esbuild." },
+  { title:"Éco-conception : le principe de fonctionnalité suffisante", url:"https://www.greenit.fr/", source:"GreenIT.fr", category:"sobriete", category_label:"Sobriété", date:"2025-01", summary:"Ne pas coder plus que nécessaire. Chaque fonctionnalité inutilisée consomme des ressources. La sobriété fonctionnelle consiste à questionner chaque feature avant de la développer." },
+  { title:"Cache navigateur et CDN : réduire les requêtes réseau", url:"https://web.dev/http-cache/", source:"web.dev (Google)", category:"backend", category_label:"Back-end", date:"2025-01", summary:"Une politique de cache bien configurée peut éliminer 80 % des requêtes sur les visites répétées. Cache-Control, ETag, stratégies CDN pour réduire la bande passante." },
+  { title:"ARCEP : la sobriété numérique comme enjeu réglementaire", url:"https://www.arcep.fr/", source:"ARCEP", category:"referentiel", category_label:"Référentiels", date:"2025-02", summary:"L'ARCEP publie sur l'encadrement de la loi REEN (Réduire l'Empreinte Environnementale du Numérique). Un cadre réglementaire qui impacte directement les pratiques de développement." }
 ];
 
-// ── Navigation entre pages ──
+// ─── Navigation ───
 function goto(pageId) {
-  // Masquer toutes les pages
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  // Afficher la page cible
-  const target = document.getElementById('page-' + pageId);
-  if (target) {
-    target.classList.add('active');
-    window.scrollTo(0, 0);
-  }
-  // Mettre à jour les liens actifs
+  const t = document.getElementById('page-' + pageId);
+  if (t) { t.classList.add('active'); window.scrollTo(0,0); }
   document.querySelectorAll('.nav-links a').forEach(a => {
     a.classList.remove('active');
     if (a.dataset.page === pageId) a.classList.add('active');
   });
-  // Fermer le menu mobile
   document.getElementById('navlinks').classList.remove('open');
-  // Relancer les reveal
-  setTimeout(initReveal, 50);
-  // Initialiser la veille si besoin
-  if (pageId === 'watch') renderWatchArticles('all');
+  setTimeout(initReveal, 60);
+  if (pageId === 'watch') renderWatch('all');
 }
 
-// ── Menu burger ──
+// ─── Burger ───
 document.getElementById('burger').addEventListener('click', () => {
   document.getElementById('navlinks').classList.toggle('open');
 });
 
-// ── Scroll reveal ──
+// ─── Reveal ───
 function initReveal() {
   const els = document.querySelectorAll('.page.active .reveal:not(.in)');
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.05 });
   els.forEach(el => obs.observe(el));
 }
 
-// ── Veille : rendu des articles ──
-function renderWatchArticles(cat) {
+// ─── Veille ───
+function renderWatch(cat) {
   const grid = document.getElementById('watch-grid');
   if (!grid) return;
-
   const filtered = cat === 'all' ? WATCH_ARTICLES : WATCH_ARTICLES.filter(a => a.category === cat);
-
   grid.innerHTML = filtered.map(a => `
     <article class="wcard">
       <div class="wcat">${a.category_label}</div>
@@ -1417,19 +996,19 @@ function renderWatchArticles(cat) {
     </article>
   `).join('');
 }
-
-// ── Veille : filtres ──
 document.addEventListener('click', e => {
   if (e.target.classList.contains('filter-btn')) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     e.target.classList.add('active');
-    renderWatchArticles(e.target.dataset.cat);
+    renderWatch(e.target.dataset.cat);
   }
 });
 
-// ── Init au chargement ──
+// ─── Init ───
 window.addEventListener('load', () => {
   initReveal();
+  renderWatch('all');
+  document.querySelector('[data-page="home"]')?.classList.add('active');
 });
 </script>
 </body>
